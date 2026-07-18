@@ -68,7 +68,7 @@ class MyNudgeWidgetProvider : HomeWidgetProvider() {
                         context,
                         Uri.parse("widget://widget/complete?id=$reminderId")
                     )
-                    context.sendBroadcast(backgroundIntent)
+                    backgroundIntent.send()
                 }, 300)
             }
         }
