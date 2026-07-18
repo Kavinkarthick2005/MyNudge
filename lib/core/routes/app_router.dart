@@ -6,6 +6,8 @@ import '../../features/reminder/add_reminder_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/settings/notification_debug_screen.dart';
 import '../../features/splash/splash_screen.dart';
+import '../../features/reminder/voice_alarm_screen.dart';
+import '../../features/splash/splash_screen.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
@@ -43,6 +45,13 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/notification_debug',
       builder: (context, state) => const NotificationDebugScreen(),
+    ),
+    GoRoute(
+      path: '/voice_alarm/:id',
+      builder: (context, state) {
+        final id = state.pathParameters['id']!;
+        return VoiceAlarmScreen(reminderId: id);
+      },
     ),
   ],
 );

@@ -34,6 +34,9 @@ class Reminder with _$Reminder {
     @HiveField(21) DateTime? completedAt,
     @HiveField(22) DateTime? lastTriggeredAt,
     @HiveField(23) String? cloudId,
+    @HiveField(24) @Default(false) bool voiceAnnouncement,
+    @HiveField(25) @Default(10) int voiceRepeatInterval, // 5, 10, 15, 30 seconds
+    @HiveField(26) @Default(60) int voiceMaxDuration, // 30, 60, 120, 0 for infinite
   }) = _Reminder;
   
   const Reminder._();
@@ -63,6 +66,9 @@ class Reminder with _$Reminder {
       'completedAt': completedAt?.toIso8601String(),
       'lastTriggeredAt': lastTriggeredAt?.toIso8601String(),
       'cloudId': cloudId,
+      'voiceAnnouncement': voiceAnnouncement,
+      'voiceRepeatInterval': voiceRepeatInterval,
+      'voiceMaxDuration': voiceMaxDuration,
     };
   }
 
@@ -104,6 +110,9 @@ class Reminder with _$Reminder {
       completedAt: json['completedAt'] != null ? DateTime.parse(json['completedAt'] as String) : null,
       lastTriggeredAt: json['lastTriggeredAt'] != null ? DateTime.parse(json['lastTriggeredAt'] as String) : null,
       cloudId: json['cloudId'] as String?,
+      voiceAnnouncement: json['voiceAnnouncement'] as bool? ?? false,
+      voiceRepeatInterval: json['voiceRepeatInterval'] as int? ?? 10,
+      voiceMaxDuration: json['voiceMaxDuration'] as int? ?? 60,
     );
   }
 }

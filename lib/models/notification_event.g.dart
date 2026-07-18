@@ -1,5 +1,10 @@
-import 'package:hive/hive.dart';
-import 'notification_event.dart';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'notification_event.dart';
+
+// **************************************************************************
+// TypeAdapterGenerator
+// **************************************************************************
 
 class NotificationEventAdapter extends TypeAdapter<NotificationEvent> {
   @override

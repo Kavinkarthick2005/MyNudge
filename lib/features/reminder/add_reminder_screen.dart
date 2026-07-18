@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 import '../../models/reminder.dart';
 import '../../models/reminder_category.dart';
 import '../../models/reminder_priority.dart';
@@ -52,6 +53,10 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
   bool _notificationEnabled = true;
   bool _vibrate = true;
   bool _isPinned = false;
+  bool _voiceAnnouncement = false;
+  int _voiceRepeatInterval = 10;
+  int _voiceMaxDuration = 60;
+  final FlutterTts _flutterTts = FlutterTts();
 
 
 
@@ -74,6 +79,9 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
       _notificationEnabled = r.notificationEnabled;
       _vibrate = r.vibrate;
       _isPinned = r.isPinned;
+      _voiceAnnouncement = r.voiceAnnouncement;
+      _voiceRepeatInterval = r.voiceRepeatInterval;
+      _voiceMaxDuration = r.voiceMaxDuration;
     } else {
       final now = DateTime.now();
       _selectedDate = DateTime(now.year, now.month, now.day);
@@ -103,11 +111,15 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
            _icon != r.icon ||
            _notificationEnabled != r.notificationEnabled ||
            _vibrate != r.vibrate ||
-           _isPinned != r.isPinned;
+           _isPinned != r.isPinned ||
+           _voiceAnnouncement != r.voiceAnnouncement ||
+           _voiceRepeatInterval != r.voiceRepeatInterval ||
+           _voiceMaxDuration != r.voiceMaxDuration;
   }
 
   @override
   void dispose() {
+    _flutterTts.stop();
     _titleController.dispose();
     _descriptionController.dispose();
     _notesController.dispose();
@@ -116,6 +128,19 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
 
   void _onFieldChanged() {
     setState(() {}); // Update live preview and button state
+  }
+
+  void _previewVoice() async {
+    final title = _titleController.text.trim();
+    final notes = _notesController.text.trim();
+    if (title.isEmpty) return;
+    String textToSpeak = title;
+    if (notes.isNotEmpty) {
+      textToSpeak += ". $notes";
+    }
+    await _flutterTts.setLanguage("en-US");
+    await _flutterTts.setSpeechRate(0.5);
+    await _flutterTts.speak(textToSpeak);
   }
 
   void _markChanged() {
@@ -154,6 +179,9 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
       notificationEnabled: _notificationEnabled,
       vibrate: _vibrate,
       isPinned: _isPinned,
+      voiceAnnouncement: _voiceAnnouncement,
+      voiceRepeatInterval: _voiceRepeatInterval,
+      voiceMaxDuration: _voiceMaxDuration,
     );
 
     // Save
@@ -597,6 +625,80 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
                     },
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   ),
+                  SwitchListTile(
+                    title: const Text('🔊 Voice Reminder'),
+                    subtitle: const Text('Read reminder aloud when it triggers'),
+                    value: _voiceAnnouncement,
+                    onChanged: (val) {
+                      _voiceAnnouncement = val;
+                      _markChanged();
+                    },
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                  ),
+                  if (_voiceAnnouncement) ...[
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: Column(
+                        children: [
+                          const SizedBox(height: 12),
+                          DropdownButtonFormField<int>(
+                            value: _voiceRepeatInterval,
+                            decoration: InputDecoration(
+                              labelText: 'Repeat every',
+                              filled: true,
+                              fillColor: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
+                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+                            ),
+                            items: const [
+                              DropdownMenuItem(value: 5, child: Text('5 seconds')),
+                              DropdownMenuItem(value: 10, child: Text('10 seconds')),
+                              DropdownMenuItem(value: 15, child: Text('15 seconds')),
+                              DropdownMenuItem(value: 30, child: Text('30 seconds')),
+                            ],
+                            onChanged: (val) {
+                              if (val != null) {
+                                _voiceRepeatInterval = val;
+                                _markChanged();
+                              }
+                            },
+                          ),
+                          const SizedBox(height: 12),
+                          DropdownButtonFormField<int>(
+                            value: _voiceMaxDuration,
+                            decoration: InputDecoration(
+                              labelText: 'Maximum duration',
+                              filled: true,
+                              fillColor: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
+                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+                            ),
+                            items: const [
+                              DropdownMenuItem(value: 30, child: Text('30 seconds')),
+                              DropdownMenuItem(value: 60, child: Text('1 minute')),
+                              DropdownMenuItem(value: 120, child: Text('2 minutes')),
+                              DropdownMenuItem(value: 0, child: Text('Until stopped')),
+                            ],
+                            onChanged: (val) {
+                              if (val != null) {
+                                _voiceMaxDuration = val;
+                                _markChanged();
+                              }
+                            },
+                          ),
+                          const SizedBox(height: 12),
+                          OutlinedButton.icon(
+                            onPressed: _previewVoice,
+                            icon: const Icon(Icons.volume_up_rounded),
+                            label: const Text('Preview Voice'),
+                            style: OutlinedButton.styleFrom(
+                              minimumSize: const Size(double.infinity, 50),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                        ],
+                      ),
+                    ),
+                  ],
 
                   const SizedBox(height: 32),
                   

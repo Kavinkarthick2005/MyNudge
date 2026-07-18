@@ -229,7 +229,7 @@ class _NotificationDebugScreenState extends ConsumerState<NotificationDebugScree
                         fontWeight: FontWeight.bold,
                       ),
                 ),
-                ?action,
+                if (action != null) action,
               ],
             ),
             const SizedBox(height: 16),

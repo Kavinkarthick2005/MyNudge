@@ -71,6 +71,15 @@ class ReminderRepository {
     }
   }
 
+  Future<void> clearAll() async {
+    try {
+      await _box.clear();
+      await _homeWidgetService.updateWidgets([]);
+    } catch (e) {
+      if (kDebugMode) print('[ReminderRepository] clearAll error: $e');
+    }
+  }
+
   Reminder? getReminder(String id) {
     try {
       return _box.get(id);

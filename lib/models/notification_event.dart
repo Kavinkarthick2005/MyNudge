@@ -1,5 +1,7 @@
 import 'package:hive/hive.dart';
 
+part 'notification_event.g.dart';
+
 @HiveType(typeId: 5)
 class NotificationEvent {
   @HiveField(0)

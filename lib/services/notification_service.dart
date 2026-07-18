@@ -10,6 +10,8 @@ import '../models/reminder_repeat.dart';
 import '../models/notification_event.dart';
 import 'package:flutter/foundation.dart';
 import 'local_telemetry.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../core/routes/app_router.dart';
 
 class NotificationService {
   static final NotificationService _instance = NotificationService._internal();
@@ -58,7 +60,10 @@ class NotificationService {
   }
 
   void _onNotificationTap(NotificationResponse response) {
-    // For V1, opening the app handles it. We can add routing logic later.
+    if (response.payload != null && response.payload!.startsWith('voice_alarm_')) {
+      final id = response.payload!.replaceAll('voice_alarm_', '');
+      appRouter.push('/voice_alarm/$id');
+    }
   }
 
   Future<bool> requestPermissions() async {
@@ -79,6 +84,12 @@ class NotificationService {
   Future<void> scheduleReminder(Reminder reminder) async {
     if (kIsWeb || !reminder.notificationEnabled) return;
 
+    final prefs = await SharedPreferences.getInstance();
+    final globalNotifications = prefs.getBool('globalNotifications') ?? true;
+    if (!globalNotifications) return;
+
+    final globalVibration = prefs.getBool('vibration') ?? true;
+
     // Generate deterministic ID
     final int notificationId = reminder.id.hashCode;
 
@@ -87,7 +98,7 @@ class NotificationService {
     Priority priority = Priority.defaultPriority;
     String channelId = 'general_channel';
     String channelName = 'General';
-    bool enableVibration = reminder.vibrate;
+    bool enableVibration = reminder.vibrate && globalVibration;
 
     if (reminder.priority == ReminderPriority.high) {
       importance = Importance.high;
@@ -116,6 +127,8 @@ class NotificationService {
       groupKey: channelGroupId,
       enableVibration: enableVibration,
       ongoing: reminder.priority == ReminderPriority.critical, // Persistent for critical
+      fullScreenIntent: reminder.voiceAnnouncement,
+      category: reminder.voiceAnnouncement ? AndroidNotificationCategory.alarm : null,
       actions: <AndroidNotificationAction>[
         const AndroidNotificationAction(
           'mark_complete',
@@ -131,6 +144,8 @@ class NotificationService {
     );
 
     final NotificationDetails notificationDetails = NotificationDetails(android: androidDetails);
+    
+    final payload = reminder.voiceAnnouncement ? 'voice_alarm_${reminder.id}' : reminder.id;
 
     // Calculate next fire time
     if (reminder.date == null || reminder.hour == null || reminder.minute == null) {
@@ -149,6 +164,8 @@ class NotificationService {
       return;
     }
 
+    final repeatInterval = _getDateTimeComponents(reminder.repeat);
+
     try {
       if (exactAlarmsEnabled) {
         await _flutterLocalNotificationsPlugin.zonedSchedule(
@@ -158,10 +175,10 @@ class NotificationService {
           scheduledDate: scheduledDate,
           notificationDetails: notificationDetails,
           androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-          matchDateTimeComponents: _getDateTimeComponents(reminder.repeat),
+          matchDateTimeComponents: repeatInterval,
+          payload: payload,
         );
       } else {
-        // Fallback to inexact scheduling
         await _flutterLocalNotificationsPlugin.zonedSchedule(
           id: notificationId,
           title: reminder.title,
@@ -169,7 +186,7 @@ class NotificationService {
           scheduledDate: scheduledDate,
           notificationDetails: notificationDetails,
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-          matchDateTimeComponents: _getDateTimeComponents(reminder.repeat),
+          payload: payload,
         );
       }
       

@@ -3,22 +3,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/theme_provider.dart';
+import '../../../models/reminder_priority.dart';
+import 'providers/settings_provider.dart';
 
-class SettingsScreen extends ConsumerStatefulWidget {
+class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
   @override
-  ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
-}
-
-class _SettingsScreenState extends ConsumerState<SettingsScreen> {
-  bool _globalNotifications = true;
-  bool _vibration = true;
-  String _notificationStyle = 'Detailed';
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final themeMode = ref.watch(themeModeProvider);
+    final settings = ref.watch(settingsProvider);
+    final settingsNotifier = ref.read(settingsProvider.notifier);
 
     return Scaffold(
       appBar: AppBar(
@@ -63,12 +58,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           SwitchListTile(
             title: const Text('Global Notifications'),
             subtitle: const Text('Enable or disable all notifications'),
-            value: _globalNotifications,
+            value: settings.globalNotifications,
             onChanged: (val) {
-              setState(() => _globalNotifications = val);
+              settingsNotifier.updateGlobalNotifications(val);
             },
-            shape: RoundedRectangleBorder(
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
             ),
             tileColor: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
             secondary: const Icon(Icons.notifications_active_rounded),
@@ -76,35 +71,79 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           const Divider(height: 1),
           SwitchListTile(
             title: const Text('Vibration'),
-            value: _vibration,
-            onChanged: _globalNotifications ? (val) {
-              setState(() => _vibration = val);
+            value: settings.vibration,
+            onChanged: settings.globalNotifications ? (val) {
+              settingsNotifier.updateVibration(val);
             } : null,
             tileColor: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
             secondary: const Icon(Icons.vibration_rounded),
           ),
           const Divider(height: 1),
           ListTile(
-            title: const Text('Default Sound'),
-            subtitle: const Text('System Default'),
-            enabled: _globalNotifications,
+            title: const Text('Global Voice Announcements'),
+            subtitle: Text(_formatVoiceAnnouncement(settings.globalVoiceAnnouncements)),
+            enabled: settings.globalNotifications,
             trailing: const Icon(Icons.chevron_right),
             tileColor: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
-            leading: const Icon(Icons.music_note_rounded),
-            onTap: () {}, // Future custom sounds
+            leading: const Icon(Icons.record_voice_over_rounded),
+            onTap: () => _showVoicePicker(context, settings, settingsNotifier),
           ),
           const Divider(height: 1),
           ListTile(
-            title: const Text('Notification Style'),
-            subtitle: Text(_notificationStyle),
-            enabled: _globalNotifications,
+            title: const Text('Default Sound'),
+            subtitle: const Text('System Default'),
+            enabled: settings.globalNotifications,
+            trailing: const Icon(Icons.chevron_right),
+            tileColor: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
+            leading: const Icon(Icons.music_note_rounded),
             shape: const RoundedRectangleBorder(
               borderRadius: BorderRadius.vertical(bottom: Radius.circular(16)),
             ),
+            onTap: () {}, // Future custom sounds
+          ),
+
+          const SizedBox(height: 32),
+
+          // Preferences Section
+          Text(
+            'Preferences',
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                  color: Theme.of(context).colorScheme.primary,
+                  fontWeight: FontWeight.bold,
+                ),
+          ),
+          const SizedBox(height: 16),
+          ListTile(
+            title: const Text('Time Format'),
+            subtitle: Text(_formatTimeOption(settings.timeFormat)),
+            trailing: const Icon(Icons.chevron_right),
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+            ),
+            tileColor: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
+            leading: const Icon(Icons.access_time_rounded),
+            onTap: () => _showTimeFormatPicker(context, settings, settingsNotifier),
+          ),
+          const Divider(height: 1),
+          ListTile(
+            title: const Text('Default Snooze Duration'),
+            subtitle: Text('${settings.defaultSnooze} minutes'),
             trailing: const Icon(Icons.chevron_right),
             tileColor: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
-            leading: const Icon(Icons.design_services_rounded),
-            onTap: () => _showStylePicker(context),
+            leading: const Icon(Icons.snooze_rounded),
+            onTap: () => _showSnoozePicker(context, settings, settingsNotifier),
+          ),
+          const Divider(height: 1),
+          ListTile(
+            title: const Text('Default Priority'),
+            subtitle: Text(_formatPriority(settings.defaultPriority)),
+            trailing: const Icon(Icons.chevron_right),
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(bottom: Radius.circular(16)),
+            ),
+            tileColor: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
+            leading: const Icon(Icons.flag_rounded),
+            onTap: () => _showPriorityPicker(context, settings, settingsNotifier),
           ),
 
           if (kDebugMode) ...[
@@ -131,7 +170,65 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     );
   }
 
-  void _showStylePicker(BuildContext context) {
+  String _formatVoiceAnnouncement(String value) {
+    if (value == 'HighPriority') return 'Only High Priority';
+    if (value == 'All') return 'All Voice Reminders';
+    return 'Off';
+  }
+
+  String _formatTimeOption(String value) {
+    if (value == '12h') return '12-hour';
+    if (value == '24h') return '24-hour';
+    return 'System Default';
+  }
+
+  String _formatPriority(ReminderPriority priority) {
+    return priority.name[0].toUpperCase() + priority.name.substring(1);
+  }
+
+  void _showVoicePicker(BuildContext context, AppSettings settings, SettingsNotifier notifier) {
+    _showOptionsSheet(context, 'Global Voice Announcements', [
+      _Option('Off', 'Off'),
+      _Option('Only High Priority', 'HighPriority'),
+      _Option('All Voice Reminders', 'All'),
+    ], settings.globalVoiceAnnouncements, (val) {
+      notifier.updateGlobalVoiceAnnouncements(val);
+    });
+  }
+
+  void _showTimeFormatPicker(BuildContext context, AppSettings settings, SettingsNotifier notifier) {
+    _showOptionsSheet(context, 'Time Format', [
+      _Option('12-hour', '12h'),
+      _Option('24-hour', '24h'),
+      _Option('System Default', 'system'),
+    ], settings.timeFormat, (val) {
+      notifier.updateTimeFormat(val);
+    });
+  }
+
+  void _showSnoozePicker(BuildContext context, AppSettings settings, SettingsNotifier notifier) {
+    _showOptionsSheet(context, 'Default Snooze Duration', [
+      _Option('5 minutes', 5),
+      _Option('10 minutes', 10),
+      _Option('15 minutes', 15),
+      _Option('30 minutes', 30),
+    ], settings.defaultSnooze, (val) {
+      notifier.updateDefaultSnooze(val);
+    });
+  }
+
+  void _showPriorityPicker(BuildContext context, AppSettings settings, SettingsNotifier notifier) {
+    _showOptionsSheet(context, 'Default Priority', [
+      _Option('Low', ReminderPriority.low),
+      _Option('Medium', ReminderPriority.medium),
+      _Option('High', ReminderPriority.high),
+      _Option('Critical', ReminderPriority.critical),
+    ], settings.defaultPriority, (val) {
+      notifier.updateDefaultPriority(val);
+    });
+  }
+
+  void _showOptionsSheet<T>(BuildContext context, String title, List<_Option<T>> options, T currentValue, ValueChanged<T> onSelected) {
     showModalBottomSheet(
       context: context,
       shape: const RoundedRectangleBorder(
@@ -143,32 +240,28 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           children: [
             const SizedBox(height: 16),
             Text(
-              'Notification Style',
+              title,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
-            ListTile(
-              title: const Text('Detailed'),
-              subtitle: const Text('Includes description and rich metadata'),
-              trailing: _notificationStyle == 'Detailed' ? Icon(Icons.check, color: Theme.of(context).colorScheme.primary) : null,
-              onTap: () {
-                setState(() => _notificationStyle = 'Detailed');
-                Navigator.pop(context);
-              },
-            ),
-            ListTile(
-              title: const Text('Minimal'),
-              subtitle: const Text('Only the title and time'),
-              trailing: _notificationStyle == 'Minimal' ? Icon(Icons.check, color: Theme.of(context).colorScheme.primary) : null,
-              onTap: () {
-                setState(() => _notificationStyle = 'Minimal');
-                Navigator.pop(context);
-              },
-            ),
+            ...options.map((option) => ListTile(
+                  title: Text(option.label),
+                  trailing: option.value == currentValue ? Icon(Icons.check, color: Theme.of(context).colorScheme.primary) : null,
+                  onTap: () {
+                    onSelected(option.value);
+                    Navigator.pop(context);
+                  },
+                )),
             const SizedBox(height: 16),
           ],
         ),
       ),
     );
   }
+}
+
+class _Option<T> {
+  final String label;
+  final T value;
+  _Option(this.label, this.value);
 }

@@ -64,6 +64,13 @@ mixin _$Reminder {
   DateTime? get lastTriggeredAt => throw _privateConstructorUsedError;
   @HiveField(23)
   String? get cloudId => throw _privateConstructorUsedError;
+  @HiveField(24)
+  bool get voiceAnnouncement => throw _privateConstructorUsedError;
+  @HiveField(25)
+  int get voiceRepeatInterval =>
+      throw _privateConstructorUsedError; // 5, 10, 15, 30 seconds
+  @HiveField(26)
+  int get voiceMaxDuration => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $ReminderCopyWith<Reminder> get copyWith =>
@@ -99,7 +106,10 @@ abstract class $ReminderCopyWith<$Res> {
       @HiveField(20) bool isArchived,
       @HiveField(21) DateTime? completedAt,
       @HiveField(22) DateTime? lastTriggeredAt,
-      @HiveField(23) String? cloudId});
+      @HiveField(23) String? cloudId,
+      @HiveField(24) bool voiceAnnouncement,
+      @HiveField(25) int voiceRepeatInterval,
+      @HiveField(26) int voiceMaxDuration});
 }
 
 /// @nodoc
@@ -139,6 +149,9 @@ class _$ReminderCopyWithImpl<$Res, $Val extends Reminder>
     Object? completedAt = freezed,
     Object? lastTriggeredAt = freezed,
     Object? cloudId = freezed,
+    Object? voiceAnnouncement = null,
+    Object? voiceRepeatInterval = null,
+    Object? voiceMaxDuration = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -237,6 +250,18 @@ class _$ReminderCopyWithImpl<$Res, $Val extends Reminder>
           ? _value.cloudId
           : cloudId // ignore: cast_nullable_to_non_nullable
               as String?,
+      voiceAnnouncement: null == voiceAnnouncement
+          ? _value.voiceAnnouncement
+          : voiceAnnouncement // ignore: cast_nullable_to_non_nullable
+              as bool,
+      voiceRepeatInterval: null == voiceRepeatInterval
+          ? _value.voiceRepeatInterval
+          : voiceRepeatInterval // ignore: cast_nullable_to_non_nullable
+              as int,
+      voiceMaxDuration: null == voiceMaxDuration
+          ? _value.voiceMaxDuration
+          : voiceMaxDuration // ignore: cast_nullable_to_non_nullable
+              as int,
     ) as $Val);
   }
 }
@@ -273,7 +298,10 @@ abstract class _$$ReminderImplCopyWith<$Res>
       @HiveField(20) bool isArchived,
       @HiveField(21) DateTime? completedAt,
       @HiveField(22) DateTime? lastTriggeredAt,
-      @HiveField(23) String? cloudId});
+      @HiveField(23) String? cloudId,
+      @HiveField(24) bool voiceAnnouncement,
+      @HiveField(25) int voiceRepeatInterval,
+      @HiveField(26) int voiceMaxDuration});
 }
 
 /// @nodoc
@@ -311,6 +339,9 @@ class __$$ReminderImplCopyWithImpl<$Res>
     Object? completedAt = freezed,
     Object? lastTriggeredAt = freezed,
     Object? cloudId = freezed,
+    Object? voiceAnnouncement = null,
+    Object? voiceRepeatInterval = null,
+    Object? voiceMaxDuration = null,
   }) {
     return _then(_$ReminderImpl(
       id: null == id
@@ -409,6 +440,18 @@ class __$$ReminderImplCopyWithImpl<$Res>
           ? _value.cloudId
           : cloudId // ignore: cast_nullable_to_non_nullable
               as String?,
+      voiceAnnouncement: null == voiceAnnouncement
+          ? _value.voiceAnnouncement
+          : voiceAnnouncement // ignore: cast_nullable_to_non_nullable
+              as bool,
+      voiceRepeatInterval: null == voiceRepeatInterval
+          ? _value.voiceRepeatInterval
+          : voiceRepeatInterval // ignore: cast_nullable_to_non_nullable
+              as int,
+      voiceMaxDuration: null == voiceMaxDuration
+          ? _value.voiceMaxDuration
+          : voiceMaxDuration // ignore: cast_nullable_to_non_nullable
+              as int,
     ));
   }
 }
@@ -440,7 +483,10 @@ class _$ReminderImpl extends _Reminder {
       @HiveField(20) this.isArchived = false,
       @HiveField(21) this.completedAt,
       @HiveField(22) this.lastTriggeredAt,
-      @HiveField(23) this.cloudId})
+      @HiveField(23) this.cloudId,
+      @HiveField(24) this.voiceAnnouncement = false,
+      @HiveField(25) this.voiceRepeatInterval = 10,
+      @HiveField(26) this.voiceMaxDuration = 60})
       : _tags = tags,
         super._();
 
@@ -527,10 +573,23 @@ class _$ReminderImpl extends _Reminder {
   @override
   @HiveField(23)
   final String? cloudId;
+  @override
+  @JsonKey()
+  @HiveField(24)
+  final bool voiceAnnouncement;
+  @override
+  @JsonKey()
+  @HiveField(25)
+  final int voiceRepeatInterval;
+// 5, 10, 15, 30 seconds
+  @override
+  @JsonKey()
+  @HiveField(26)
+  final int voiceMaxDuration;
 
   @override
   String toString() {
-    return 'Reminder(id: $id, title: $title, description: $description, date: $date, hour: $hour, minute: $minute, category: $category, priority: $priority, repeat: $repeat, status: $status, tags: $tags, isPinned: $isPinned, createdAt: $createdAt, updatedAt: $updatedAt, color: $color, icon: $icon, notes: $notes, notificationEnabled: $notificationEnabled, vibrate: $vibrate, sound: $sound, isArchived: $isArchived, completedAt: $completedAt, lastTriggeredAt: $lastTriggeredAt, cloudId: $cloudId)';
+    return 'Reminder(id: $id, title: $title, description: $description, date: $date, hour: $hour, minute: $minute, category: $category, priority: $priority, repeat: $repeat, status: $status, tags: $tags, isPinned: $isPinned, createdAt: $createdAt, updatedAt: $updatedAt, color: $color, icon: $icon, notes: $notes, notificationEnabled: $notificationEnabled, vibrate: $vibrate, sound: $sound, isArchived: $isArchived, completedAt: $completedAt, lastTriggeredAt: $lastTriggeredAt, cloudId: $cloudId, voiceAnnouncement: $voiceAnnouncement, voiceRepeatInterval: $voiceRepeatInterval, voiceMaxDuration: $voiceMaxDuration)';
   }
 
   @override
@@ -571,7 +630,13 @@ class _$ReminderImpl extends _Reminder {
                 other.completedAt == completedAt) &&
             (identical(other.lastTriggeredAt, lastTriggeredAt) ||
                 other.lastTriggeredAt == lastTriggeredAt) &&
-            (identical(other.cloudId, cloudId) || other.cloudId == cloudId));
+            (identical(other.cloudId, cloudId) || other.cloudId == cloudId) &&
+            (identical(other.voiceAnnouncement, voiceAnnouncement) ||
+                other.voiceAnnouncement == voiceAnnouncement) &&
+            (identical(other.voiceRepeatInterval, voiceRepeatInterval) ||
+                other.voiceRepeatInterval == voiceRepeatInterval) &&
+            (identical(other.voiceMaxDuration, voiceMaxDuration) ||
+                other.voiceMaxDuration == voiceMaxDuration));
   }
 
   @override
@@ -600,7 +665,10 @@ class _$ReminderImpl extends _Reminder {
         isArchived,
         completedAt,
         lastTriggeredAt,
-        cloudId
+        cloudId,
+        voiceAnnouncement,
+        voiceRepeatInterval,
+        voiceMaxDuration
       ]);
 
   @JsonKey(ignore: true)
@@ -635,7 +703,10 @@ abstract class _Reminder extends Reminder {
       @HiveField(20) final bool isArchived,
       @HiveField(21) final DateTime? completedAt,
       @HiveField(22) final DateTime? lastTriggeredAt,
-      @HiveField(23) final String? cloudId}) = _$ReminderImpl;
+      @HiveField(23) final String? cloudId,
+      @HiveField(24) final bool voiceAnnouncement,
+      @HiveField(25) final int voiceRepeatInterval,
+      @HiveField(26) final int voiceMaxDuration}) = _$ReminderImpl;
   const _Reminder._() : super._();
 
   @override
@@ -710,6 +781,15 @@ abstract class _Reminder extends Reminder {
   @override
   @HiveField(23)
   String? get cloudId;
+  @override
+  @HiveField(24)
+  bool get voiceAnnouncement;
+  @override
+  @HiveField(25)
+  int get voiceRepeatInterval;
+  @override // 5, 10, 15, 30 seconds
+  @HiveField(26)
+  int get voiceMaxDuration;
   @override
   @JsonKey(ignore: true)
   _$$ReminderImplCopyWith<_$ReminderImpl> get copyWith =>

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'live_clock.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 class HeroSection extends StatelessWidget {
@@ -19,35 +20,13 @@ class HeroSection extends StatelessWidget {
     final double progress = totalToday == 0 ? 0 : completedToday / totalToday;
     final int percentage = (progress * 100).round();
     final int nudgesLeft = totalToday - completedToday;
-    
-    final dateString = DateFormat('EEEE, MMMM d').format(DateTime.now());
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            greeting,
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-          ).animate().fade(duration: 400.ms).slideY(begin: 0.2, end: 0),
-          const SizedBox(height: 4),
-          Text(
-            dateString,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
-          ).animate().fade(duration: 400.ms, delay: 50.ms).slideY(begin: 0.2, end: 0),
-          const SizedBox(height: 12),
-          Text(
-            'Stay consistent today.',
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  color: Theme.of(context).colorScheme.primary,
-                  fontWeight: FontWeight.w600,
-                ),
-          ).animate().fade(duration: 400.ms, delay: 100.ms).slideY(begin: 0.2, end: 0),
+          const LiveClock(),
           
           const SizedBox(height: 24),
           

@@ -18,7 +18,8 @@ import 'services/home_widget_service.dart';
 import 'services/local_telemetry.dart';
 import 'core/database/database_migration.dart';
 import 'models/notification_event.dart';
-import 'models/notification_event_adapter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'features/settings/providers/settings_provider.dart';
 
 import 'package:home_widget/home_widget.dart';
 
@@ -106,9 +107,12 @@ void main() async {
   }
   // ─────────────────────────────────────────────────────────────────────────
 
+  final prefs = await SharedPreferences.getInstance();
+
   runApp(
     ProviderScope(
       overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
         reminderRepositoryProvider.overrideWithValue(repository),
       ],
       child: const MyNudgeApp(),
