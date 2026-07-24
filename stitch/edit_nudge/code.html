@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Edit Nudge - My Nudge</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#474649",
+                        "error-container": "#93000a",
+                        "outline": "#8b90a0",
+                        "on-primary-container": "#00285c",
+                        "secondary": "#c8c6c8",
+                        "primary-container": "#4b8eff",
+                        "inverse-primary": "#005bc1",
+                        "outline-variant": "#414755",
+                        "tertiary-fixed": "#e4e2e4",
+                        "on-tertiary-fixed": "#1b1b1d",
+                        "surface": "#131313",
+                        "surface-container": "#201f1f",
+                        "surface-variant": "#353534",
+                        "tertiary-fixed-dim": "#c8c6c8",
+                        "surface-dim": "#131313",
+                        "on-background": "#e5e2e1",
+                        "primary-fixed": "#d8e2ff",
+                        "secondary-container": "#474649",
+                        "background": "#131313",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-fixed": "#1b1b1d",
+                        "primary-fixed-dim": "#adc6ff",
+                        "inverse-on-surface": "#313030",
+                        "primary": "#adc6ff",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-bright": "#3a3939",
+                        "on-surface-variant": "#c1c6d7",
+                        "surface-container-high": "#2a2a2a",
+                        "on-primary-fixed": "#001a41",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "surface-container-highest": "#353534",
+                        "surface-container-low": "#1c1b1b",
+                        "tertiary": "#c8c6c8",
+                        "secondary-fixed": "#e4e2e4",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary": "#303032",
+                        "secondary-fixed-dim": "#c8c6c8",
+                        "on-surface": "#e5e2e1",
+                        "on-primary-fixed-variant": "#004493",
+                        "on-tertiary": "#303032",
+                        "on-primary": "#002e69",
+                        "tertiary-container": "#919092",
+                        "on-tertiary-fixed-variant": "#474649",
+                        "on-secondary-container": "#b6b4b7",
+                        "surface-tint": "#adc6ff",
+                        "on-tertiary-container": "#29292b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "card": "24px"
+                    },
+                    "spacing": {
+                        "stack-sm": "0.5rem",
+                        "stack-lg": "2rem",
+                        "page-padding": "1.5rem",
+                        "gutter": "1rem",
+                        "stack-md": "1rem",
+                        "max-width-desktop": "1200px"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Hanken Grotesk', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .glass-panel {
+            background: rgba(28, 27, 27, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .inner-stroke {
+            box-shadow: inset 0 0 0 1px #2C2C2E;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 glass-panel border-b border-outline-variant/30">
+<div class="max-w-max-width-desktop mx-auto flex items-center justify-between px-page-padding py-4">
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors active:scale-95">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<div>
+<h1 class="font-headline-md text-[20px] leading-tight font-bold text-on-surface">Edit Nudge</h1>
+<p class="font-label-sm text-on-surface-variant">Update your reminder</p>
+</div>
+</div>
+<button class="p-2 rounded-full text-error hover:bg-error-container/20 transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</header>
+<main class="max-w-3xl mx-auto px-page-padding pt-stack-lg space-y-stack-lg">
+<!-- Live Preview Card -->
+<section class="space-y-stack-sm">
+<h3 class="font-label-md text-on-surface-variant px-1 uppercase tracking-widest text-[11px]">Live Preview</h3>
+<div class="bg-surface-container-low rounded-card p-5 border border-outline-variant/20 inner-stroke flex items-start gap-4">
+<div class="w-12 h-12 rounded-2xl bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h2 class="font-headline-md text-on-surface text-[18px]">Buy Groceries</h2>
+<span class="bg-primary-container/10 text-primary-fixed-dim px-2 py-0.5 rounded-lg font-label-sm text-[10px]">MEDIUM</span>
+</div>
+<div class="flex items-center gap-2 mt-1 text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Jul 20 • 6:00 PM</span>
+</div>
+<div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant/30 font-label-sm">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-on-surface">Personal</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Reminder Details -->
+<section class="space-y-4">
+<div class="bg-surface-container-highest/30 rounded-xl p-4 focus-within:ring-2 ring-primary/50 transition-all">
+<label class="block font-label-sm text-primary mb-1">What's the nudge?</label>
+<input class="w-full bg-transparent border-none p-0 text-on-surface font-headline-md focus:ring-0 placeholder:text-on-surface-variant/40" placeholder="Title of your nudge" type="text" value="Buy Groceries"/>
+</div>
+<div class="bg-surface-container-highest/30 rounded-xl p-4 focus-within:ring-2 ring-primary/50 transition-all">
+<label class="block font-label-sm text-on-surface-variant mb-1">Add details</label>
+<textarea class="w-full bg-transparent border-none p-0 text-on-surface font-body-md focus:ring-0 placeholder:text-on-surface-variant/40 resize-none" placeholder="Eggs, milk, bread, fruits" rows="2">Eggs, milk, bread, fruits</textarea>
+</div>
+</section>
+<!-- Schedule Section -->
+<section class="space-y-stack-sm">
+<h3 class="font-label-md text-on-surface-variant px-1">SCHEDULE</h3>
+<div class="bg-surface-container-low rounded-card p-6 border border-outline-variant/20 space-y-6">
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-full bg-surface-container-high text-on-surface font-label-md hover:bg-surface-container-highest transition-colors">Today</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-high text-on-surface font-label-md hover:bg-surface-container-highest transition-colors">Tomorrow</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-high text-on-surface font-label-md hover:bg-surface-container-highest transition-colors">Weekend</button>
+<button class="px-4 py-2 rounded-full bg-primary text-on-primary font-label-md flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">event</span>
+                        Jul 20, 2026
+                    </button>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-between px-4 py-3 bg-surface-container-highest/40 rounded-xl border border-outline-variant/20 group hover:border-primary/50 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">schedule</span>
+<span class="font-body-md text-on-surface">6:00 PM</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">expand_more</span>
+</button>
+<button class="flex items-center justify-between px-4 py-3 bg-surface-container-highest/40 rounded-xl border border-outline-variant/20 group hover:border-primary/50 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">repeat</span>
+<span class="font-body-md text-on-surface">None</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">expand_more</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Classification Section -->
+<section class="space-y-stack-sm">
+<div class="flex justify-between items-center px-1">
+<h3 class="font-label-md text-on-surface-variant">CLASSIFICATION</h3>
+<button class="text-primary font-label-sm hover:underline">Manage Categories</button>
+</div>
+<!-- Category Scroll -->
+<div class="flex overflow-x-auto gap-2 pb-2 custom-scrollbar">
+<button class="flex-shrink-0 px-5 py-2 rounded-full bg-primary text-on-primary font-label-md">Personal</button>
+<button class="flex-shrink-0 px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant/20 font-label-md">Work</button>
+<button class="flex-shrink-0 px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant/20 font-label-md">Finance</button>
+<button class="flex-shrink-0 px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant/20 font-label-md">Health</button>
+<button class="flex-shrink-0 px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant/20 font-label-md">Study</button>
+</div>
+<!-- Priority Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-2">
+<button class="flex flex-col items-center gap-2 p-3 bg-surface-container-low border border-outline-variant/20 rounded-2xl hover:border-primary/30 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant">signal_cellular_1_bar</span>
+<span class="font-label-sm text-on-surface-variant">Low</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-3 bg-primary-container/20 border-2 border-primary rounded-2xl">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">signal_cellular_3_bar</span>
+<span class="font-label-sm text-primary">Medium</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-3 bg-surface-container-low border border-outline-variant/20 rounded-2xl">
+<span class="material-symbols-outlined text-on-surface-variant">signal_cellular_4_bar</span>
+<span class="font-label-sm text-on-surface-variant">High</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-3 bg-surface-container-low border border-outline-variant/20 rounded-2xl">
+<span class="material-symbols-outlined text-error">warning</span>
+<span class="font-label-sm text-error">Critical</span>
+</button>
+</div>
+</section>
+<!-- Appearance Section -->
+<section class="space-y-stack-sm">
+<h3 class="font-label-md text-on-surface-variant px-1">APPEARANCE</h3>
+<div class="bg-surface-container-low rounded-card p-6 border border-outline-variant/20 space-y-6">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-on-surface">Accent Color</span>
+<div class="flex gap-2.5">
+<button class="w-7 h-7 rounded-full bg-[#007AFF] ring-2 ring-offset-2 ring-offset-surface ring-primary"></button>
+<button class="w-7 h-7 rounded-full bg-[#34C759]"></button>
+<button class="w-7 h-7 rounded-full bg-[#FF9500]"></button>
+<button class="w-7 h-7 rounded-full bg-[#AF52DE]"></button>
+<button class="w-7 h-7 rounded-full bg-[#FF2D55]"></button>
+</div>
+</div>
+<button class="w-full flex items-center justify-between p-4 bg-surface-container-highest/40 rounded-xl border border-outline-variant/20">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+<span class="font-body-md text-on-surface">Choose Icon</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">shopping_cart</span>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</button>
+</div>
+</section>
+<!-- Options Section -->
+<section class="space-y-stack-sm">
+<h3 class="font-label-md text-on-surface-variant px-1">OPTIONS</h3>
+<div class="bg-surface-container-low rounded-card border border-outline-variant/20 divide-y divide-outline-variant/20 overflow-hidden">
+<!-- Notification -->
+<div class="flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface">Notification Enabled</p>
+<p class="font-label-sm text-on-surface-variant">Get alerted when it's time</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Vibration -->
+<div class="flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">vibration</span>
+</div>
+<p class="font-body-md text-on-surface">Vibration</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Pin -->
+<div class="flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">push_pin</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface">Pin Reminder</p>
+<p class="font-label-sm text-on-surface-variant">Keep at the top of list</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Voice -->
+<div class="flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">record_voice_over</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface">Voice Reminder</p>
+<p class="font-label-sm text-on-surface-variant">Read aloud when triggered</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Notes Section -->
+<section class="space-y-stack-sm">
+<h3 class="font-label-md text-on-surface-variant px-1">ADDITIONAL NOTES</h3>
+<div class="bg-surface-container-low rounded-card p-4 border border-outline-variant/20">
+<textarea class="w-full bg-transparent border-none p-0 text-on-surface font-body-md focus:ring-0 placeholder:text-on-surface-variant/40 resize-none" placeholder="Any extra notes or sub-tasks..." rows="4"></textarea>
+</div>
+</section>
+<!-- Danger Zone -->
+<section class="pt-8 border-t border-outline-variant/20">
+<button class="w-full py-4 rounded-xl border border-error/50 text-error font-headline-md text-[16px] hover:bg-error/10 transition-colors flex items-center justify-center gap-2 active:scale-95 duration-150">
+<span class="material-symbols-outlined text-[20px]">delete_forever</span>
+                Delete Reminder
+            </button>
+</section>
+</main>
+<!-- Floating Action Area -->
+<div class="fixed bottom-0 left-0 right-0 p-6 glass-panel border-t border-outline-variant/30">
+<div class="max-w-3xl mx-auto">
+<button class="w-full bg-primary text-on-primary py-4 rounded-full font-headline-md text-[18px] shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200">
+                Save Changes
+            </button>
+</div>
+</div>
+<!-- Micro-interaction for tactile feedback -->
+<script>
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.classList.add('opacity-80');
+                setTimeout(() => this.classList.remove('opacity-80'), 100);
+            });
+        });
+
+        // Simple switch interactivity logic
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const icon = this.closest('div').querySelector('.material-symbols-outlined');
+                if(this.checked) {
+                    icon?.classList.add('text-primary');
+                    icon?.classList.remove('text-on-surface-variant');
+                } else {
+                    icon?.classList.remove('text-primary');
+                    icon?.classList.add('text-on-surface-variant');
+                }
+            });
+        });
+    </script>
+</body></html>

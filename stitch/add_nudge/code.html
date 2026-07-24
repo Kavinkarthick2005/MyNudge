@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="en" class="dark" style=""><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#131313",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-fixed": "#e4e2e4",
+                        "background": "#131313",
+                        "surface-bright": "#3a3939",
+                        "secondary-fixed-dim": "#c8c6c8",
+                        "inverse-on-surface": "#313030",
+                        "secondary": "#c8c6c8",
+                        "on-primary-container": "#00285c",
+                        "tertiary-container": "#919092",
+                        "surface-container": "#201f1f",
+                        "tertiary": "#c8c6c8",
+                        "secondary-container": "#474649",
+                        "outline": "#8b90a0",
+                        "on-tertiary": "#303032",
+                        "tertiary-fixed-dim": "#c8c6c8",
+                        "tertiary-fixed": "#e4e2e4",
+                        "surface-container-low": "#1c1b1b",
+                        "primary-container": "#4b8eff",
+                        "on-error": "#690005",
+                        "primary": "#adc6ff",
+                        "error": "#ffb4ab",
+                        "surface-container-highest": "#353534",
+                        "outline-variant": "#414755",
+                        "on-surface-variant": "#c1c6d7",
+                        "on-primary-fixed": "#001a41",
+                        "inverse-surface": "#e5e2e1",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-secondary-container": "#b6b4b7",
+                        "error-container": "#93000a",
+                        "on-surface": "#e5e2e1",
+                        "on-primary": "#002e69",
+                        "on-background": "#e5e2e1",
+                        "on-tertiary-container": "#29292b",
+                        "on-tertiary-fixed": "#1b1b1d",
+                        "surface-container-high": "#2a2a2a",
+                        "inverse-primary": "#005bc1",
+                        "on-secondary": "#303032",
+                        "on-primary-fixed-variant": "#004493",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#d8e2ff",
+                        "on-secondary-fixed": "#1b1b1d",
+                        "surface-tint": "#adc6ff",
+                        "on-tertiary-fixed-variant": "#474649",
+                        "on-secondary-fixed-variant": "#474649",
+                        "surface-dim": "#131313",
+                        "surface-variant": "#353534"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "1rem",
+                        "stack-lg": "2rem",
+                        "page-padding": "1.5rem",
+                        "stack-sm": "0.5rem",
+                        "max-width-desktop": "1200px",
+                        "stack-md": "1rem"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "label-md": ["Hanken Grotesk"],
+                        "display-hero": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "display-hero": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    }catch(_e){}</script></head><body class="bg-background text-on-background min-h-screen pb-32">
+<!-- Header Section -->
+<header class="sticky top-0 z-40 bg-background/80 backdrop-blur-lg px-page-padding py-stack-md flex items-center justify-between max-w-max-width-desktop mx-auto">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-high transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface" data-original-icon="arrow_back">arrow_back</span>
+</button>
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Add Nudge</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Create a reminder you'll never forget.</p>
+</div>
+</div>
+<div class="hidden md:flex gap-2">
+<button class="px-6 py-2 rounded-full border border-outline-variant font-label-md text-label-md hover:bg-surface-container-high transition-all">Cancel</button>
+<button class="px-6 py-2 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md shadow-lg shadow-primary-container/20 hover:opacity-90 active:scale-95 transition-all">Create</button>
+</div>
+</header>
+<main class="max-w-3xl mx-auto px-page-padding space-y-stack-lg mt-stack-md">
+<!-- Live Preview Card -->
+<section class="animate-up">
+<div class="p-6 rounded-2xl bg-gradient-to-br from-primary-container/20 to-surface-container border border-primary-container/30 relative overflow-hidden group">
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-primary-container/10 rounded-full blur-3xl group-hover:bg-primary-container/20 transition-all"></div>
+<div class="relative z-10 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">High Priority</span>
+</div>
+<div>
+<h2 id="preview-title" class="font-headline-md text-headline-md text-primary">Gym Workout</h2>
+<div class="flex items-center gap-2 text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<p class="font-label-md text-label-md">Today • 6:00 PM</p>
+<span class="mx-1 opacity-30">•</span>
+<span class="font-label-md text-label-md">Fitness</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Form Card Container -->
+<div class="bg-surface-container rounded-2xl p-6 md:p-8 space-y-8 animate-up stagger-1 border border-outline-variant/30">
+<!-- Reminder Details -->
+<div class="space-y-6">
+<div class="relative">
+<input type="text" id="title-input" placeholder=" " class="peer w-full bg-surface-container-low border-b-2 border-outline-variant focus:border-primary-container px-4 pt-6 pb-2 rounded-t-lg outline-none font-body-lg text-body-lg text-on-surface transition-all placeholder-transparent" value="Gym Workout">
+<label for="title-input" class="absolute left-4 top-1 text-primary text-label-sm font-label-sm transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-on-surface-variant peer-placeholder-shown:text-body-lg peer-focus:top-1 peer-focus:text-primary peer-focus:text-label-sm">Reminder Title</label>
+</div>
+<div class="relative">
+<textarea id="desc-input" rows="2" placeholder=" " class="peer w-full bg-surface-container-low border-b-2 border-outline-variant focus:border-primary-container px-4 pt-6 pb-2 rounded-t-lg outline-none font-body-md text-body-md text-on-surface transition-all placeholder-transparent resize-none">Focus on compound movements and high intensity sets.</textarea>
+<label for="desc-input" class="absolute left-4 top-1 text-primary text-label-sm font-label-sm transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-on-surface-variant peer-placeholder-shown:text-body-md peer-focus:top-1 peer-focus:text-primary peer-focus:text-label-sm">Description</label>
+</div>
+</div>
+<!-- Schedule -->
+<section class="space-y-4">
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-widest">Schedule</h3>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md transition-all">Today</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-all">Tomorrow</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-all">Weekend</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+                        Custom
+                    </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<button class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl border border-outline-variant/30 hover:border-primary-container/50 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<div class="text-left">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Time</p>
+<p class="font-body-md text-body-md text-on-surface">06:00 PM</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</button>
+<button class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl border border-outline-variant/30 hover:border-primary-container/50 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">replay</span>
+<div class="text-left">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Repeat</p>
+<p class="font-body-md text-body-md text-on-surface">Daily</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</button>
+</div>
+</section>
+<!-- Classification -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-widest">Classification</h3>
+<button class="text-primary font-label-md text-label-md hover:underline">Add Category</button>
+</div>
+<!-- Category Pills -->
+<div class="flex gap-2 overflow-x-auto custom-scrollbar py-2 -mx-2 px-2">
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-high border border-primary-container text-primary font-label-md text-label-md">Fitness</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant/30 text-on-surface-variant font-label-md text-label-md">Work</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant/30 text-on-surface-variant font-label-md text-label-md">Health</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant/30 text-on-surface-variant font-label-md text-label-md">Personal</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant/30 text-on-surface-variant font-label-md text-label-md">Finance</button>
+</div>
+<!-- Priority Cards -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<button class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/30 flex flex-col gap-2 text-left transition-all hover:bg-surface-container-high">
+<div class="w-3 h-3 rounded-full bg-on-surface-variant"></div>
+<p class="font-label-md text-label-md text-on-surface">Low</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Can wait</p>
+</button>
+<button class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/30 flex flex-col gap-2 text-left transition-all hover:bg-surface-container-high">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<p class="font-label-md text-label-md text-on-surface">Medium</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Standard</p>
+</button>
+<button class="p-3 rounded-xl bg-primary-container/10 border-2 border-primary-container flex flex-col gap-2 text-left transition-all shadow-lg shadow-primary-container/5">
+<div class="w-3 h-3 rounded-full bg-primary-container"></div>
+<p class="font-label-md text-label-md text-primary-container">High</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Important</p>
+</button>
+<button class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/30 flex flex-col gap-2 text-left transition-all hover:bg-surface-container-high">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<p class="font-label-md text-label-md text-on-surface">Critical</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant leading-tight">ASAP</p>
+</button>
+</div>
+</section>
+<!-- Appearance -->
+<section class="space-y-4 animate-up stagger-2">
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-widest">Appearance</h3>
+<div class="flex items-center gap-6 p-4 bg-surface-container-low rounded-xl border border-outline-variant/30">
+<div class="flex-1 space-y-2">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Accent Color</p>
+<div class="flex gap-3">
+<button class="w-8 h-8 rounded-full bg-primary ring-2 ring-offset-2 ring-offset-surface-container ring-primary transform scale-110 transition-transform"></button>
+<button class="w-8 h-8 rounded-full bg-error hover:scale-105 transition-transform"></button>
+<button class="w-8 h-8 rounded-full bg-[#EADDFF] hover:scale-105 transition-transform"></button>
+<button class="w-8 h-8 rounded-full bg-[#FFD8E4] hover:scale-105 transition-transform"></button>
+<button class="w-8 h-8 rounded-full bg-surface-bright border border-outline hover:scale-105 transition-transform"></button>
+</div>
+</div>
+<div class="w-[1px] h-10 bg-outline-variant/30"></div>
+<button class="flex flex-col items-center gap-1 group">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-outline-variant/30 flex items-center justify-center group-hover:bg-primary-container/20 group-hover:border-primary-container transition-all">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Icon</p>
+</button>
+</div>
+</section>
+<!-- Options -->
+<section class="space-y-3 animate-up stagger-3">
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-widest">Notification Settings</h3>
+<div class="space-y-2">
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl border border-outline-variant/30">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">notifications_active</span>
+<span class="font-body-md text-body-md text-on-surface">Enable Push Notification</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input type="checkbox" checked="" class="sr-only peer">
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl border border-outline-variant/30">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">vibration</span>
+<span class="font-body-md text-body-md text-on-surface">Haptic Feedback</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input type="checkbox" checked="" class="sr-only peer">
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div><div class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl border border-outline-variant/30"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-on-surface-variant">push_pin</span><span class="font-body-md text-body-md text-on-surface">Pin Reminder</span></div><label class="relative inline-flex items-center cursor-pointer"><input type="checkbox" class="sr-only peer"><div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div></label></div>
+<div class="space-y-2">
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl border border-outline-variant/30">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">record_voice_over</span>
+<span class="font-body-md text-body-md text-on-surface">Voice Reminder</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input type="checkbox" id="voice-toggle" class="sr-only peer">
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Nested Voice Card (Controlled by JS) -->
+<div id="voice-settings" class="hidden animate-up p-4 bg-surface-container-high rounded-xl border border-primary-container/20 space-y-4 ml-4">
+<div class="flex items-center justify-between">
+<p class="font-label-md text-label-md text-on-surface-variant">Preview Voice</p>
+<button class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+</button>
+</div>
+<div class="flex gap-4">
+<div class="flex-1">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Interval</p>
+<p class="font-body-md text-body-md text-on-surface">Every 5 mins</p>
+</div>
+<div class="flex-1 text-right">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Duration</p>
+<p class="font-body-md text-body-md text-on-surface">30 mins</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Notes -->
+<section class="space-y-4 animate-up stagger-4">
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-widest">Internal Notes</h3>
+<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant/30">
+<textarea placeholder="Any extra details you want to keep for yourself..." class="w-full bg-transparent border-none outline-none font-body-md text-body-md text-on-surface-variant placeholder:text-outline-variant/50 resize-none" rows="3"></textarea>
+</div>
+</section>
+</div>
+<!-- Visual Context Image -->
+<div class="w-full h-48 rounded-2xl overflow-hidden mt-8 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-700 animate-up stagger-4">
+<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2Qz2vKKzXI9iUGzdGYQW7qz_6BgMY8CAqLNrUNIX0wQ4DfoOkJZ8SWqBkIXNYzy7tW8mM6DVig1oBNodvuluZEs44ssvIVkLD9oKxbnbw9nzCLbckxxjQ3Fsri__dFLiWXeiAA5blEiNNCpRZPbxSj6oqeiwOgZ6qEgumGswU0Q7__vvb9Xy7nFM5ctZSTdNtK9r0K7-8cQy20NS_XsQeKWqCZAZeOAq1vZAqMeH6Q_bMkaxM5lC2YNo_7BLo7tJkuNk" alt="UI reference context" class="w-full h-full object-cover">
+</div>
+</main>
+<!-- Bottom Action -->
+<div class="fixed bottom-0 left-0 right-0 p-page-padding bg-gradient-to-t from-background via-background/90 to-transparent z-50">
+<div class="max-w-3xl mx-auto">
+<button class="w-full h-14 bg-primary-container text-on-primary-container font-headline-md text-headline-md rounded-2xl shadow-2xl shadow-primary-container/40 flex items-center justify-center gap-3 active:scale-[0.98] transition-all group overflow-hidden relative">
+<div class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+<span class="relative z-10">Create Nudge</span>
+<span class="material-symbols-outlined relative z-10 transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+</div>
+</div>
+<script>
+        // Micro-interactions and logic
+        const voiceToggle = document.getElementById('voice-toggle');
+        const voiceSettings = document.getElementById('voice-settings');
+        
+        voiceToggle.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                voiceSettings.classList.remove('hidden');
+            } else {
+                voiceSettings.classList.add('hidden');
+            }
+        });
+
+        // Live preview title sync
+        const titleInput = document.getElementById('title-input');
+        const previewTitle = document.getElementById('preview-title');
+        
+        titleInput.addEventListener('input', (e) => {
+            previewTitle.textContent = e.target.value || "Untitled Nudge";
+        });
+
+        // Handle priority selection (basic mockup)
+        const priorityButtons = document.querySelectorAll('section:nth-of-type(3) .grid button');
+        priorityButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                priorityButtons.forEach(b => {
+                    b.classList.remove('bg-primary-container/10', 'border-2', 'border-primary-container', 'shadow-lg');
+                    b.classList.add('bg-surface-container-low', 'border', 'border-outline-variant/30');
+                    b.querySelector('p:first-of-type').classList.remove('text-primary-container');
+                    b.querySelector('p:first-of-type').classList.add('text-on-surface');
+                });
+                btn.classList.remove('bg-surface-container-low', 'border-outline-variant/30');
+                btn.classList.add('bg-primary-container/10', 'border-2', 'border-primary-container', 'shadow-lg');
+                btn.querySelector('p:first-of-type').classList.add('text-primary-container');
+                btn.querySelector('p:first-of-type').classList.remove('text-on-surface');
+            });
+        });
+    </script>
+</body></html>

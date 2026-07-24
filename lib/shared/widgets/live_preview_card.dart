@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../models/reminder_category.dart';
 import '../../models/reminder_repeat.dart';
+import '../../models/reminder_priority.dart';
 import 'icon_picker_sheet.dart';
 
 class LivePreviewCard extends StatelessWidget {
@@ -10,6 +11,7 @@ class LivePreviewCard extends StatelessWidget {
   final int? hour;
   final int? minute;
   final ReminderCategory category;
+  final ReminderPriority priority;
   final ReminderRepeat repeat;
   final int? color;
   final String? icon;
@@ -21,6 +23,7 @@ class LivePreviewCard extends StatelessWidget {
     required this.hour,
     required this.minute,
     required this.category,
+    required this.priority,
     required this.repeat,
     required this.color,
     required this.icon,
@@ -66,97 +69,144 @@ class LivePreviewCard extends StatelessWidget {
     // Default fallback icon based on category if none selected
     displayIcon ??= Icons.task_alt_rounded;
 
+    final Color themePrimary = Theme.of(context).colorScheme.primaryContainer;
+    final Color activeColor = color != null ? Color(color!) : themePrimary;
+
     return Container(
-      padding: const EdgeInsets.all(16),
+      clipBehavior: Clip.antiAlias,
+      padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: color != null 
-            ? Color(color!).withValues(alpha: 0.1) 
-            : Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(20),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            activeColor.withValues(alpha: 0.2),
+            Theme.of(context).colorScheme.surfaceContainer,
+          ],
+        ),
+        borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: color != null 
-              ? Color(color!).withValues(alpha: 0.3)
-              : Theme.of(context).colorScheme.outlineVariant,
+          color: activeColor.withValues(alpha: 0.3),
         ),
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Stack(
+        clipBehavior: Clip.antiAlias,
         children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: color != null 
-                  ? Color(color!).withValues(alpha: 0.2)
-                  : Theme.of(context).colorScheme.surfaceContainerHighest,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              displayIcon,
-              color: color != null 
-                  ? Color(color!)
-                  : Theme.of(context).colorScheme.primary,
-              size: 24,
+          // Background blur glow
+          Positioned(
+            right: -48,
+            top: -48,
+            child: Container(
+              width: 150,
+              height: 150,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: activeColor.withValues(alpha: 0.1),
+                boxShadow: [
+                  BoxShadow(
+                    color: activeColor.withValues(alpha: 0.2),
+                    blurRadius: 40,
+                    spreadRadius: 20,
+                  )
+                ],
+              ),
             ),
           ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title.isEmpty ? 'New Nudge' : title,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: title.isEmpty 
-                            ? Theme.of(context).colorScheme.onSurfaceVariant 
-                            : Theme.of(context).colorScheme.onSurface,
+          
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: activeColor,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Center(
+                      child: Icon(
+                        displayIcon,
+                        color: Theme.of(context).colorScheme.onPrimaryContainer,
+                        size: 24,
                       ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                if (dateTimeStr.isNotEmpty) ...[
-                  const SizedBox(height: 4),
-                  Text(
-                    dateTimeStr,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: color != null 
-                              ? Color(color!)
-                              : Theme.of(context).colorScheme.primary,
-                          fontWeight: FontWeight.w600,
-                        ),
+                    ),
                   ),
                 ],
-                const SizedBox(height: 6),
-                Row(
-                  children: [
+              ),
+              const SizedBox(height: 16),
+              Text(
+                title.isEmpty ? 'New Nudge' : title,
+                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      color: Theme.of(context).colorScheme.primary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Icon(
+                    Icons.calendar_today,
+                    size: 16,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                  const SizedBox(width: 8),
+                  if (dateTimeStr.isNotEmpty) ...[
                     Text(
-                      category.name.substring(0, 1).toUpperCase() + category.name.substring(1),
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      dateTimeStr,
+                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
                             color: Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                     ),
-                    if (repeat != ReminderRepeat.none) ...[
-                      const SizedBox(width: 8),
-                      Container(
-                        width: 4,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                          shape: BoxShape.circle,
-                        ),
+                    const SizedBox(width: 8),
+                    Text(
+                      '•',
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: 0.3),
                       ),
-                      const SizedBox(width: 8),
-                      Text(
-                        repeat.name.substring(0, 1).toUpperCase() + repeat.name.substring(1),
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                    const SizedBox(width: 8),
+                  ],
+                  Text(
+                    category.name.substring(0, 1).toUpperCase() + category.name.substring(1),
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                  ),
+                  if (priority == ReminderPriority.high || priority == ReminderPriority.critical) ...[
+                    const SizedBox(width: 8),
+                    Text(
+                      '•',
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: 0.3),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.errorContainer,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        '${priority.name.substring(0, 1).toUpperCase()}${priority.name.substring(1)}',
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                              color: Theme.of(context).colorScheme.onErrorContainer,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 10,
                             ),
                       ),
-                    ],
+                    ),
                   ],
-                ),
-              ],
-            ),
+                ],
+              ),
+            ],
           ),
         ],
       ),

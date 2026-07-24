@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nudge Details - Premium Reminder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#474649",
+                        "surface-container": "#201f1f",
+                        "secondary": "#c8c6c8",
+                        "secondary-fixed": "#e4e2e4",
+                        "on-secondary-fixed-variant": "#474649",
+                        "on-secondary-container": "#b6b4b7",
+                        "on-primary-fixed": "#001a41",
+                        "on-surface": "#e5e2e1",
+                        "surface-dim": "#131313",
+                        "primary-fixed": "#d8e2ff",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#c8c6c8",
+                        "surface-container-high": "#2a2a2a",
+                        "on-secondary": "#303032",
+                        "surface-bright": "#3a3939",
+                        "primary": "#adc6ff",
+                        "on-tertiary-fixed-variant": "#474649",
+                        "surface-container-low": "#1c1b1b",
+                        "surface": "#131313",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-background": "#e5e2e1",
+                        "tertiary": "#c8c6c8",
+                        "on-tertiary-container": "#29292b",
+                        "tertiary-container": "#919092",
+                        "on-tertiary": "#303032",
+                        "on-primary-fixed-variant": "#004493",
+                        "outline": "#8b90a0",
+                        "on-secondary-fixed": "#1b1b1d",
+                        "background": "#131313",
+                        "primary-container": "#4b8eff",
+                        "inverse-primary": "#005bc1",
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary-fixed": "#e4e2e4",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-variant": "#353534",
+                        "inverse-on-surface": "#313030",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#c1c6d7",
+                        "on-primary-container": "#00285c",
+                        "on-error-container": "#ffdad6",
+                        "on-primary": "#002e69",
+                        "surface-container-highest": "#353534",
+                        "secondary-fixed-dim": "#c8c6c8",
+                        "surface-tint": "#adc6ff",
+                        "outline-variant": "#414755",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed": "#1b1b1d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "24": "1.5rem"
+                    },
+                    "spacing": {
+                        "stack-sm": "0.5rem",
+                        "gutter": "1rem",
+                        "stack-md": "1rem",
+                        "stack-lg": "2rem",
+                        "page-padding": "1.5rem",
+                        "max-width-desktop": "1200px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Hanken Grotesk"],
+                        "display-hero": ["Hanken Grotesk"],
+                        "label-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "display-hero": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0A;
+            color: #e5e2e1;
+            font-family: 'Hanken Grotesk', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .card-raised {
+            background-color: #1C1C1E;
+            border: 1px solid #2C2C2E;
+            border-radius: 1.5rem;
+        }
+        .glass-nav {
+            background: rgba(28, 28, 30, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col items-center">
+<!-- Top AppBar -->
+<nav class="fixed top-0 left-0 w-full z-50 glass-nav">
+<div class="flex justify-between items-center w-full px-page-padding py-stack-md max-w-max-width-desktop mx-auto">
+<button class="text-on-surface hover:bg-surface-container-high transition-colors p-2 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface">Nudge Details</h1>
+<button class="text-on-surface hover:bg-surface-container-high transition-colors p-2 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</div>
+</nav>
+<main class="w-full max-w-2xl px-page-padding pt-24 pb-32 flex flex-col gap-stack-lg">
+<!-- Hero Section -->
+<section class="flex flex-col gap-stack-sm animate-in fade-in slide-in-from-bottom-4 duration-700">
+<div class="flex flex-wrap items-center gap-stack-sm">
+<span class="bg-primary-container text-on-primary-container font-label-sm text-label-sm px-3 py-1 rounded-full uppercase tracking-wider">Personal</span>
+<span class="border border-outline-variant text-on-surface-variant font-label-sm text-label-sm px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="priority_high">priority_high</span>
+                    Medium Priority
+                </span>
+</div>
+<h2 class="font-display-hero text-display-hero leading-none">Buy Groceries</h2>
+</section>
+<!-- Schedule Card -->
+<div class="card-raised p-6 flex flex-col gap-stack-md shadow-2xl transition-all hover:border-primary/30">
+<div class="flex items-center gap-4">
+<div class="bg-primary/10 p-3 rounded-2xl">
+<span class="material-symbols-outlined text-primary text-[28px]" data-icon="calendar_month">calendar_month</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface font-headline-md text-headline-md">Mon, Jul 20</span>
+<span class="text-on-surface-variant font-label-md text-label-md">Date</span>
+</div>
+</div>
+<div class="h-px bg-surface-variant/30 w-full"></div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline" data-icon="schedule">schedule</span>
+<div class="flex flex-col">
+<span class="text-on-surface font-body-md text-body-md">6:00 PM</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Time</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline" data-icon="notifications_active" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+<div class="flex flex-col">
+<span class="text-on-surface font-body-md text-body-md">Enabled</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Alert</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 pt-2">
+<span class="material-symbols-outlined text-outline" data-icon="sync">sync</span>
+<span class="text-on-surface-variant font-body-md text-body-md">Repeat: <span class="text-on-surface">Never</span></span>
+</div>
+</div>
+<!-- Notes Section -->
+<section class="flex flex-col gap-stack-sm">
+<h3 class="font-label-md text-label-md text-primary tracking-widest uppercase ml-2">Notes</h3>
+<div class="card-raised p-6">
+<p class="text-on-surface font-body-lg text-body-lg leading-relaxed italic">
+                    "Eggs, milk, bread, fruits. Check for organic options if available."
+                </p>
+</div>
+</section>
+<!-- Options/Status Section -->
+<div class="card-raised overflow-hidden">
+<div class="flex items-center justify-between p-5 hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="record_voice_over">record_voice_over</span>
+<div class="flex flex-col">
+<span class="text-on-surface font-body-md text-body-md">Voice Reminder</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Read aloud when triggered</span>
+</div>
+</div>
+<div class="text-primary font-label-md text-label-md">OFF</div>
+</div>
+<div class="h-px bg-surface-variant/30 mx-5"></div>
+<div class="flex items-center justify-between p-5 hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="vibration">vibration</span>
+<div class="flex flex-col">
+<span class="text-on-surface font-body-md text-body-md">Vibration</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Haptic feedback pattern</span>
+</div>
+</div>
+<div class="text-primary font-label-md text-label-md">Active</div>
+</div>
+</div>
+<!-- Metadata -->
+<footer class="flex flex-col items-center gap-1 opacity-40 py-stack-md">
+<span class="font-label-sm text-label-sm">Created on Jul 18, 2023 • 10:45 AM</span>
+<span class="font-label-sm text-label-sm">Last edited 2 hours ago</span>
+</footer>
+</main>
+<!-- Bottom Actions Shell -->
+<div class="fixed bottom-0 left-0 w-full glass-nav px-page-padding pb-8 pt-4 z-50">
+<div class="max-w-2xl mx-auto flex flex-col gap-stack-md">
+<button class="w-full bg-primary text-on-primary font-headline-md text-headline-md py-4 rounded-24 shadow-lg shadow-primary/20 active:scale-[0.98] transition-transform flex items-center justify-center gap-3">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+                Mark as Completed
+            </button>
+<div class="grid grid-cols-2 gap-stack-md">
+<button class="bg-surface-container-high text-on-surface font-label-md text-label-md py-3 rounded-xl flex items-center justify-center gap-2 border border-outline-variant/30 hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="archive">archive</span>
+                    Archive
+                </button>
+<button class="bg-error-container/20 text-error font-label-md text-label-md py-3 rounded-xl flex items-center justify-center gap-2 border border-error/20 hover:bg-error-container/40 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span>
+                    Delete
+                </button>
+</div>
+</div>
+</div>
+<script>
+        // Subtle micro-interaction: Tilt cards on mouse move (Desktop only)
+        if (window.innerWidth > 768) {
+            const cards = document.querySelectorAll('.card-raised');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = (y - centerY) / 20;
+                    const rotateY = (centerX - x) / 20;
+                    
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+                });
+            });
+        }
+    </script>
+</body></html>

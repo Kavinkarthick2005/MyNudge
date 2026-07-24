@@ -6,7 +6,8 @@ enum DashboardFilter {
   upcoming,
   completed,
   pinned,
-  overdue
+  overdue,
+  archived,
 }
 
 enum DashboardSort {

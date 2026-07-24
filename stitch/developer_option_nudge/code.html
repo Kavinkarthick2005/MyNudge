@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Developer Options - My Nudge</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#adc6ff",
+                        "on-primary": "#002e69",
+                        "primary-container": "#4b8eff",
+                        "on-primary-container": "#00285c",
+                        "secondary": "#c8c6c8",
+                        "surface": "#0A0A0A",
+                        "surface-container-low": "#131313",
+                        "surface-container": "#1C1C1E",
+                        "surface-container-high": "#2C2C2E",
+                        "surface-container-highest": "#353534",
+                        "outline": "#8b90a0",
+                        "outline-variant": "#2C2C2E",
+                        "on-surface": "#e5e2e1",
+                        "on-surface-variant": "#c1c6d7",
+                        "error": "#ffb4ab",
+                        "dev-amber": "#FFB300",
+                        "dev-amber-container": "rgba(255, 179, 0, 0.1)"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "stack-sm": "0.5rem",
+                        "stack-md": "1rem",
+                        "stack-lg": "2rem",
+                        "page-padding": "1.5rem",
+                        "max-width-desktop": "1200px"
+                    },
+                    fontFamily: {
+                        "display-hero": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-md": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    },
+                    fontSize: {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0A;
+            color: #e5e2e1;
+            font-family: 'Hanken Grotesk', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(28, 28, 30, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(44, 44, 46, 1);
+        }
+        .mono-data {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .amber-glow {
+            box-shadow: 0 0 15px rgba(255, 179, 0, 0.1);
+        }
+        .tap-scale {
+            transition: transform 0.15s ease;
+        }
+        .tap-scale:active {
+            transform: scale(0.97);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="pb-24">
+<!-- Top AppBar (Back + Title) -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/80 backdrop-blur-md">
+<div class="max-w-max-width-desktop mx-auto flex items-center justify-between px-page-padding py-4">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors text-on-surface">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div>
+<div class="flex items-center gap-3">
+<h1 class="font-headline-md text-headline-md text-on-surface">Developer Options</h1>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold tracking-widest bg-dev-amber text-surface uppercase">Debug</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">System diagnostics &amp; internal tools</p>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors text-on-surface">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<main class="pt-28 px-page-padding max-w-max-width-desktop mx-auto space-y-stack-lg">
+<!-- Metrics Dashboard (Bento Style) -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Local Telemetry</h2>
+<span class="font-label-sm text-label-sm text-dev-amber">Last sync: Just now</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Large Startup Card -->
+<div class="col-span-2 glass-card p-6 rounded-2xl flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary mb-2" data-icon="rocket_launch">rocket_launch</span>
+<p class="font-label-md text-label-md text-on-surface-variant">Avg Startup Time</p>
+</div>
+<div class="mt-4">
+<span class="font-mono text-4xl font-semibold text-primary">442,758</span>
+<span class="font-mono text-label-md text-on-surface-variant ml-1">ms</span>
+</div>
+</div>
+<!-- App Starts -->
+<div class="glass-card p-4 rounded-2xl flex flex-col justify-between">
+<p class="font-label-sm text-label-sm text-on-surface-variant">App Starts</p>
+<span class="font-mono text-2xl font-medium text-on-surface">11</span>
+</div>
+<!-- Database Size -->
+<div class="glass-card p-4 rounded-2xl flex flex-col justify-between border-dev-amber/30">
+<p class="font-label-sm text-label-sm text-on-surface-variant">DB Size</p>
+<span class="font-mono text-2xl font-medium text-dev-amber">2.9 KB</span>
+</div>
+<!-- Notifications Scheduled -->
+<div class="glass-card p-4 rounded-2xl flex flex-col justify-between">
+<p class="font-label-sm text-label-sm text-on-surface-variant text-nowrap">Scheduled</p>
+<span class="font-mono text-2xl font-medium text-on-surface">0</span>
+</div>
+<!-- Notifications Fired -->
+<div class="glass-card p-4 rounded-2xl flex flex-col justify-between">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Fired</p>
+<span class="font-mono text-2xl font-medium text-on-surface">0</span>
+</div>
+<!-- Reminder Count -->
+<div class="glass-card p-4 rounded-2xl flex flex-col justify-between">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Reminders</p>
+<span class="font-mono text-2xl font-medium text-on-surface">5</span>
+</div>
+<!-- Widget Updates -->
+<div class="glass-card p-4 rounded-2xl flex flex-col justify-between">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Widgets</p>
+<span class="font-mono text-2xl font-medium text-on-surface">0</span>
+</div>
+</div>
+</section>
+<!-- Permissions & Status Chips -->
+<section class="glass-card rounded-2xl p-6 border-l-4 border-dev-amber">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="space-y-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">Permissions</h3>
+<div class="flex flex-wrap gap-2">
+<div class="flex items-center gap-2 bg-emerald-500/10 text-emerald-400 px-3 py-1.5 rounded-full border border-emerald-500/20">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md">Notifications: Granted</span>
+</div>
+<div class="flex items-center gap-2 bg-dev-amber/10 text-dev-amber px-3 py-1.5 rounded-full border border-dev-amber/20">
+<span class="material-symbols-outlined text-[18px]" data-icon="warning" data-weight="fill" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="font-label-md text-label-md">Exact Alarm: Missing</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-high text-on-surface-variant px-3 py-1.5 rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="info" data-weight="fill" style="font-variation-settings: 'FILL' 1;">info</span>
+<span class="font-label-md text-label-md">Battery Opt: Restricted</span>
+</div>
+</div>
+</div>
+<button class="tap-scale bg-dev-amber text-surface font-label-md text-label-md px-6 py-3 rounded-xl font-bold amber-glow">
+                    Request Permissions
+                </button>
+</div>
+</section>
+<!-- Quick Actions Grid -->
+<section>
+<h2 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-4">Diagnostics &amp; Actions</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Action 1 -->
+<button class="tap-scale glass-card p-5 rounded-2xl flex items-center gap-4 text-left hover:bg-surface-container-high transition-all group">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface font-semibold">Fire Immediate Notification</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Trigger push event instantly</p>
+</div>
+</button>
+<!-- Action 2 -->
+<button class="tap-scale glass-card p-5 rounded-2xl flex items-center gap-4 text-left hover:bg-surface-container-high transition-all group">
+<div class="w-12 h-12 rounded-xl bg-dev-amber/10 flex items-center justify-center text-dev-amber group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface font-semibold">Schedule Test Alarm</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Set a trigger for +30 seconds</p>
+</div>
+</button>
+<!-- Action 3 -->
+<button class="tap-scale glass-card p-5 rounded-2xl flex items-center gap-4 text-left hover:bg-surface-container-high transition-all group border-error/20">
+<div class="w-12 h-12 rounded-xl bg-error/10 flex items-center justify-center text-error group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="delete_sweep">delete_sweep</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface font-semibold">Cancel All Notifications</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Flush entire system queue</p>
+</div>
+</button>
+<!-- Action 4 -->
+<button class="tap-scale glass-card p-5 rounded-2xl flex items-center gap-4 text-left hover:bg-surface-container-high transition-all group">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="refresh">refresh</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface font-semibold">Refresh Diagnostics</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Reload telemetry and DB stats</p>
+</div>
+</button>
+</div>
+</section>
+<!-- Pending Scheduled Alarms -->
+<section class="glass-card rounded-2xl overflow-hidden">
+<div class="px-6 py-4 bg-surface-container flex items-center justify-between border-b border-outline-variant">
+<h3 class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Pending Scheduled Alarms</h3>
+<span class="bg-surface-container-high px-2 py-0.5 rounded font-mono text-xs text-on-surface-variant">Total: 0</span>
+</div>
+<div class="p-12 flex flex-col items-center justify-center text-center">
+<!-- Empty State Illustration Placeholder -->
+<div class="w-24 h-24 rounded-full bg-surface-container flex items-center justify-center mb-4 border border-outline-variant/30">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant/30" data-icon="notifications_off">notifications_off</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface-variant mb-2">No pending notifications</h4>
+<p class="font-body-md text-body-md text-on-surface-variant/60 max-w-xs">
+                    The scheduling queue is currently empty. Use the tools above to trigger test alarms.
+                </p>
+<button class="mt-6 font-label-md text-label-md text-primary flex items-center gap-2 hover:underline">
+<span class="material-symbols-outlined text-[18px]" data-icon="sync">sync</span>
+                    Manual Refresh
+                </button>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Mockup (matching style guidance for top-level shells) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-low/80 backdrop-blur-xl border-t border-outline-variant px-4 pb-4 pt-2">
+<div class="max-w-max-width-desktop mx-auto flex justify-around items-center">
+<div class="flex flex-col items-center justify-center text-on-surface-variant tap-scale cursor-pointer">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+<span class="font-label-sm text-label-sm mt-1">Focus</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant tap-scale cursor-pointer">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-sm text-label-sm mt-1">Timeline</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant tap-scale cursor-pointer">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-sm text-label-sm mt-1">Archive</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 tap-scale cursor-pointer">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</div>
+</div>
+</nav>
+<!-- Interactive Layer: Ripple Effect Simulation -->
+<script>
+        document.querySelectorAll('.tap-scale').forEach(button => {
+            button.addEventListener('click', function(e) {
+                let x = e.clientX - e.target.offsetLeft;
+                let y = e.clientY - e.target.offsetTop;
+                let ripple = document.createElement('span');
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                // Subtle feedback logic could go here
+            });
+        });
+    </script>
+</body></html>

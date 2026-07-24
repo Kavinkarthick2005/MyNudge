@@ -97,8 +97,8 @@ class ReminderCard extends StatelessWidget {
                 onPressed: (_) => onArchive(),
                 backgroundColor: Colors.blueGrey,
                 foregroundColor: Colors.white,
-                icon: Icons.archive_rounded,
-                label: 'Archive',
+                icon: reminder.status == ReminderStatus.archived ? Icons.unarchive_rounded : Icons.archive_rounded,
+                label: reminder.status == ReminderStatus.archived ? 'Restore' : 'Archive',
               ),
               SlidableAction(
                 onPressed: (_) => _confirmDelete(context),

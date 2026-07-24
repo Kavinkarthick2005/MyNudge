@@ -1,0 +1,330 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>My Nudge - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#1c1b1b",
+                    "surface-bright": "#3a3939",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-tertiary": "#303032",
+                    "surface-container-high": "#2a2a2a",
+                    "surface": "#131313",
+                    "on-primary-container": "#00285c",
+                    "primary-container": "#4b8eff",
+                    "inverse-surface": "#e5e2e1",
+                    "primary-fixed": "#d8e2ff",
+                    "primary": "#adc6ff",
+                    "on-surface-variant": "#c1c6d7",
+                    "secondary-container": "#474649",
+                    "on-primary-fixed": "#001a41",
+                    "on-error": "#690005",
+                    "on-primary-fixed-variant": "#004493",
+                    "secondary": "#c8c6c8",
+                    "on-surface": "#e5e2e1",
+                    "outline-variant": "#414755",
+                    "on-secondary": "#303032",
+                    "primary-fixed-dim": "#adc6ff",
+                    "surface-dim": "#131313",
+                    "on-background": "#e5e2e1",
+                    "surface-container": "#201f1f",
+                    "on-tertiary-fixed-variant": "#474649",
+                    "surface-container-highest": "#353534",
+                    "secondary-fixed": "#e4e2e4",
+                    "on-secondary-fixed": "#1b1b1d",
+                    "on-tertiary-container": "#29292b",
+                    "on-error-container": "#ffdad6",
+                    "background": "#0A0A0A",
+                    "surface-tint": "#adc6ff",
+                    "on-secondary-container": "#b6b4b7",
+                    "error-container": "#93000a",
+                    "on-primary": "#002e69",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed": "#1b1b1d",
+                    "surface-variant": "#353534",
+                    "tertiary-fixed": "#e4e2e4",
+                    "tertiary-container": "#919092",
+                    "secondary-fixed-dim": "#c8c6c8",
+                    "tertiary": "#c8c6c8",
+                    "outline": "#8b90a0",
+                    "inverse-on-surface": "#313030",
+                    "on-secondary-fixed-variant": "#474649",
+                    "inverse-primary": "#005bc1",
+                    "tertiary-fixed-dim": "#c8c6c8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "1rem",
+                    "2xl": "1.5rem",
+                    "3xl": "2rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "2rem",
+                    "max-width-desktop": "1200px",
+                    "stack-sm": "0.5rem",
+                    "stack-md": "1rem",
+                    "gutter": "1rem",
+                    "page-padding": "1.5rem"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Hanken Grotesk"],
+                    "display-hero": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "label-md": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "label-sm": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-hero": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0A;
+            font-family: 'Hanken Grotesk', sans-serif;
+            color: #e5e2e1;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(28, 28, 30, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(44, 44, 46, 0.5);
+        }
+        .tap-highlight-none {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .stat-card-today { background: linear-gradient(135deg, rgba(75, 142, 255, 0.1) 0%, rgba(10, 10, 10, 0) 100%); }
+        .stat-card-upcoming { background: linear-gradient(135deg, rgba(200, 198, 200, 0.05) 0%, rgba(10, 10, 10, 0) 100%); }
+        .stat-card-completed { background: linear-gradient(135deg, rgba(147, 255, 178, 0.05) 0%, rgba(10, 10, 10, 0) 100%); }
+        .stat-card-overdue { background: linear-gradient(135deg, rgba(255, 180, 171, 0.05) 0%, rgba(10, 10, 10, 0) 100%); }
+        
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 bg-[#0A0A0A]/80 backdrop-blur-md">
+<div class="flex justify-between items-center w-full px-page-padding py-stack-md max-w-max-width-desktop mx-auto">
+<h1 class="font-headline-md text-headline-md font-extrabold text-on-surface tracking-tight">My Nudge</h1>
+<div class="flex gap-stack-sm">
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors active:scale-95 transition-transform duration-150" onclick="document.getElementById('sort-menu').classList.toggle('hidden')">
+  <span class="material-symbols-outlined text-on-surface-variant">sort</span>
+</button><button class="p-2 rounded-full hover:bg-surface-container-high transition-colors active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+</div>
+</div>
+</header><div id="sort-menu" class="hidden fixed right-page-padding top-16 z-[60] w-56 glass-card rounded-2xl shadow-2xl overflow-hidden border border-outline-variant/30">
+  <div class="flex flex-col py-2">
+    <button class="flex items-center px-4 py-3 text-label-md text-on-surface hover:bg-surface-container-high transition-colors text-left">
+      Sort by Date
+    </button>
+    <button class="flex items-center px-4 py-3 text-label-md text-on-surface hover:bg-surface-container-high transition-colors text-left">
+      Sort by Time
+    </button>
+    <button class="flex items-center px-4 py-3 text-label-md text-on-surface bg-surface-container-high transition-colors text-left">
+      Sort by Priority
+    </button>
+    <button class="flex items-center px-4 py-3 text-label-md text-on-surface hover:bg-surface-container-high transition-colors text-left">
+      Sort by Created
+    </button>
+    <button class="flex items-center px-4 py-3 text-label-md text-on-surface hover:bg-surface-container-high transition-colors text-left">
+      Sort Alphabetically
+    </button>
+    <div class="h-px bg-outline-variant/20 mx-4 my-1"></div>
+    <button class="flex items-center px-4 py-3 text-label-md text-on-surface hover:bg-surface-container-high transition-colors text-left">
+      Pinned First
+    </button>
+  </div>
+</div>
+<main class="max-w-max-width-desktop mx-auto px-page-padding space-y-stack-lg mt-stack-md">
+<!-- Hero Section -->
+<section class="space-y-stack-md">
+<div class="flex items-center gap-2">
+<span class="text-2xl">🌇</span>
+<h2 class="font-headline-md text-headline-md text-primary">Good Evening</h2>
+</div>
+<div class="glass-card rounded-3xl p-8 space-y-6 relative overflow-hidden">
+<div class="relative z-10">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mb-2">Current Time</p>
+<div class="font-display-hero text-display-hero text-on-surface leading-none" id="live-clock">6:07 PM</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2 font-light">Saturday, 18 July</p>
+<div class="h-px w-full bg-[#2C2C2E] my-8"></div>
+<!-- Next Nudge Card -->
+<div class="flex items-center justify-between bg-surface-container-lowest/40 p-4 rounded-2xl border border-outline-variant/30">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">notifications</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Next Nudge</p>
+<p class="font-label-md text-label-md text-on-surface">Push GitHub Commit</p>
+</div>
+</div>
+<div class="bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
+<span class="font-label-sm text-label-sm text-primary">Today • 9:00 PM</span>
+</div>
+</div>
+</div>
+<!-- Subtle background ambient effect -->
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/5 blur-[100px] rounded-full"></div>
+</div>
+</section>
+<!-- Main Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-stack-lg">
+<!-- Progress Section -->
+<section class="lg:col-span-1 glass-card rounded-3xl p-page-padding flex flex-col items-center justify-center space-y-4">
+<div class="relative w-32 h-32">
+<svg class="w-full h-full" viewBox="0 0 100 100">
+<circle class="text-[#2C2C2E] stroke-current" cx="50" cy="50" fill="transparent" r="42" stroke-width="6"></circle>
+<circle class="text-primary stroke-current progress-ring__circle" cx="50" cy="50" fill="transparent" r="42" stroke-linecap="round" stroke-width="6" style="stroke-dasharray: 263.89; stroke-dashoffset: 263.89;"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="font-headline-md text-headline-md text-on-surface">0%</span>
+</div>
+</div>
+<div class="text-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Today's Focus</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">0 Nudges Left</p>
+<p class="font-label-md text-label-md text-primary mt-2">0 / 0 Completed</p>
+</div>
+</section>
+<!-- Statistics Grid -->
+<section class="lg:col-span-2 grid grid-cols-2 gap-4">
+<div class="stat-card-today glass-card rounded-3xl p-6 flex flex-col justify-between border-l-4 border-l-primary/40">
+<span class="material-symbols-outlined text-primary">wb_sunny</span>
+<div>
+<p class="font-display-hero text-headline-lg text-primary">0</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Today</p>
+</div>
+</div>
+<div class="stat-card-upcoming glass-card rounded-3xl p-6 flex flex-col justify-between border-l-4 border-l-outline-variant/40">
+<span class="material-symbols-outlined text-on-surface-variant">calendar_month</span>
+<div>
+<p class="font-display-hero text-headline-lg text-on-surface">0</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Upcoming</p>
+</div>
+</div>
+<div class="stat-card-completed glass-card rounded-3xl p-6 flex flex-col justify-between border-l-4 border-l-green-400/20">
+<span class="material-symbols-outlined text-green-400/60">check_circle</span>
+<div>
+<p class="font-display-hero text-headline-lg text-on-surface">0</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Completed</p>
+</div>
+</div>
+<div class="stat-card-overdue glass-card rounded-3xl p-6 flex flex-col justify-between border-l-4 border-l-error/40">
+<span class="material-symbols-outlined text-error">warning</span>
+<div>
+<p class="font-display-hero text-headline-lg text-error">0</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Overdue</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Filters Section -->
+<section class="overflow-x-auto pb-2 -mx-page-padding px-page-padding scrollbar-hide">
+<div class="flex items-center gap-3">
+<button class="flex-shrink-0 px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md hover:bg-surface-container-high transition-all">All</button>
+<button class="flex-shrink-0 px-6 py-2 rounded-full bg-primary text-on-primary-container font-label-md shadow-lg shadow-primary/20">Today</button>
+<button class="flex-shrink-0 px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md hover:bg-surface-container-high transition-all">Upcoming</button>
+<button class="flex-shrink-0 px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md hover:bg-surface-container-high transition-all">Completed</button>
+<button class="flex-shrink-0 px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md hover:bg-surface-container-high transition-all">Pinned</button>
+<button class="flex-shrink-0 px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md hover:bg-surface-container-high transition-all">Overdue</button>
+<button class="flex-shrink-0 px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md hover:bg-surface-container-high transition-all">Archived</button>
+</div>
+</section>
+<!-- Reminder List Section -->
+<section class="min-h-[300px] flex flex-col items-center justify-center space-y-6 py-12">
+<div class="w-24 h-24 rounded-full bg-surface-container-low flex items-center justify-center relative">
+<span class="material-symbols-outlined text-outline-variant text-4xl">inbox</span>
+<div class="absolute inset-0 rounded-full border-2 border-dashed border-outline-variant/30 animate-[spin_20s_linear_infinite]"></div>
+</div>
+<div class="text-center space-y-2">
+<h4 class="font-headline-md text-headline-md text-on-surface">No nudges found.</h4>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs mx-auto">Your timeline is clear. Take a moment to breathe or plan your next move.</p>
+</div>
+<button class="text-primary font-label-md hover:underline underline-offset-4">Learn more about Nudges</button>
+</section>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-24 right-6 flex items-center gap-3 bg-primary-container text-on-primary-container px-6 py-4 rounded-3xl shadow-2xl hover:scale-105 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined group-hover:rotate-90 transition-transform duration-300">add</span>
+<span class="font-label-md text-label-md font-bold uppercase tracking-wider">New Nudge</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container-low/80 backdrop-blur-xl border-t border-outline-variant shadow-lg">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 tap-highlight-transparent active:opacity-70 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">timer</span>
+<span class="font-label-sm text-label-sm mt-1">Focus</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all tap-highlight-transparent active:opacity-70" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-sm text-label-sm mt-1">Timeline</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all tap-highlight-transparent active:opacity-70" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-sm text-label-sm mt-1">Archive</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all tap-highlight-transparent active:opacity-70" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        // Live Clock Script
+        function updateClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12; 
+            minutes = minutes < 10 ? '0'+minutes : minutes;
+            document.getElementById('live-clock').textContent = hours + ':' + minutes + ' ' + ampm;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Subtle animation on scroll or interaction could be added here
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('touchstart', () => {
+                el.style.opacity = "0.7";
+            });
+            el.addEventListener('touchend', () => {
+                el.style.opacity = "1";
+            });
+        });
+    </script>
+
+
+</body></html>

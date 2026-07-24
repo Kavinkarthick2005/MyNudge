@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings - My Nudge</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#c8c6c8",
+                    "tertiary-container": "#919092",
+                    "tertiary": "#c8c6c8",
+                    "surface-bright": "#3a3939",
+                    "on-tertiary-container": "#29292b",
+                    "surface-variant": "#353534",
+                    "primary-fixed": "#d8e2ff",
+                    "on-primary-fixed": "#001a41",
+                    "on-tertiary": "#303032",
+                    "on-error-container": "#ffdad6",
+                    "on-error": "#690005",
+                    "on-tertiary-fixed-variant": "#474649",
+                    "inverse-on-surface": "#313030",
+                    "on-secondary-fixed-variant": "#474649",
+                    "tertiary-fixed": "#e4e2e4",
+                    "surface-container-low": "#1c1b1b",
+                    "background": "#131313",
+                    "error": "#ffb4ab",
+                    "on-secondary": "#303032",
+                    "surface-container-high": "#2a2a2a",
+                    "surface-container": "#201f1f",
+                    "inverse-surface": "#e5e2e1",
+                    "primary": "#adc6ff",
+                    "secondary": "#c8c6c8",
+                    "on-surface": "#e5e2e1",
+                    "on-primary-fixed-variant": "#004493",
+                    "on-primary": "#002e69",
+                    "secondary-fixed-dim": "#c8c6c8",
+                    "on-tertiary-fixed": "#1b1b1d",
+                    "surface-dim": "#131313",
+                    "outline": "#8b90a0",
+                    "on-secondary-fixed": "#1b1b1d",
+                    "error-container": "#93000a",
+                    "on-surface-variant": "#c1c6d7",
+                    "outline-variant": "#414755",
+                    "on-background": "#e5e2e1",
+                    "inverse-primary": "#005bc1",
+                    "on-primary-container": "#00285c",
+                    "surface": "#131313",
+                    "surface-container-highest": "#353534",
+                    "primary-container": "#4b8eff",
+                    "on-secondary-container": "#b6b4b7",
+                    "surface-tint": "#adc6ff",
+                    "surface-container-lowest": "#0e0e0e",
+                    "secondary-fixed": "#e4e2e4",
+                    "primary-fixed-dim": "#adc6ff",
+                    "secondary-container": "#474649"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px",
+                    "24": "24px"
+            },
+            "spacing": {
+                    "page-padding": "1.5rem",
+                    "stack-md": "1rem",
+                    "stack-lg": "2rem",
+                    "gutter": "1rem",
+                    "stack-sm": "0.5rem",
+                    "max-width-desktop": "1200px"
+            },
+            "fontFamily": {
+                    "display-hero": ["Hanken Grotesk"],
+                    "label-sm": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "label-md": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "display-hero": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0A; /* Near-Black Foundation from Guide */
+            color: #e5e2e1;
+            font-family: 'Hanken Grotesk', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .card-raised {
+            background-color: #1C1C1E;
+            border: 1px solid #2C2C2E;
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            background-color: rgba(28, 28, 30, 0.8);
+        }
+        .switch-checkbox:checked + .switch-label {
+            background-color: #4b8eff;
+        }
+        .switch-checkbox:checked + .switch-label .switch-dot {
+            transform: translateX(1.25rem);
+        }
+        /* Custom interactions */
+        .active-scale:active {
+            transform: scale(0.97);
+            transition: transform 150ms ease;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased min-h-screen pb-32">
+<!-- Top AppBar (from JSON guidance but specialized for Settings) -->
+<header class="sticky top-0 z-50 bg-background/80 backdrop-blur-md">
+<div class="flex justify-between items-center w-full px-page-padding py-stack-md max-w-max-width-desktop mx-auto">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors active-scale">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">Settings</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Customize your My Nudge experience.</p>
+</div>
+</div>
+<div class="flex items-center">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors active-scale">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-3xl mx-auto px-page-padding space-y-stack-lg mt-stack-md">
+<!-- Appearance Card -->
+<section class="card-raised rounded-24 p-6 space-y-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">palette</span>
+<h2 class="font-headline-md text-headline-md">Appearance</h2>
+</div>
+<div class="space-y-4">
+<p class="font-label-md text-label-md text-on-surface-variant px-1">Theme Preference</p>
+<!-- Segmented Control -->
+<div class="flex p-1 bg-surface-container-low rounded-xl gap-1">
+<button class="flex-1 py-3 px-2 rounded-lg bg-surface-container-high shadow-sm flex flex-col items-center gap-2 transition-all border border-outline-variant/30">
+<div class="w-full aspect-video rounded-md bg-gradient-to-br from-surface to-surface-variant border border-outline-variant/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">settings_brightness</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary">System</span>
+</button>
+<button class="flex-1 py-3 px-2 rounded-lg hover:bg-surface-container-highest flex flex-col items-center gap-2 transition-all">
+<div class="w-full aspect-video rounded-md bg-white border border-outline-variant/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-800">light_mode</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Light</span>
+</button>
+<button class="flex-1 py-3 px-2 rounded-lg hover:bg-surface-container-highest flex flex-col items-center gap-2 transition-all">
+<div class="w-full aspect-video rounded-md bg-black border border-outline-variant/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-200">dark_mode</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dark</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Notifications Card -->
+<section class="card-raised rounded-24 overflow-hidden">
+<div class="p-6 pb-2 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">notifications_active</span>
+<h2 class="font-headline-md text-headline-md">Notifications</h2>
+</div>
+<div class="divide-y divide-outline-variant/20">
+<!-- Global Notifications -->
+<div class="px-6 py-5 flex items-center justify-between hover:bg-surface-container-high transition-colors cursor-pointer group active-scale">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">notifications</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Global Notifications</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Enable or disable all notifications</p>
+</div>
+</div>
+<div class="relative inline-block w-10 h-6 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="switch-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer outline-none transition-all duration-200 top-0.5 left-0.5" id="toggle-global" name="toggle" type="checkbox"/>
+<label class="switch-label block overflow-hidden h-6 rounded-full bg-surface-container-highest cursor-pointer transition-all duration-200" for="toggle-global"></label>
+</div>
+</div>
+<!-- Vibration -->
+<div class="px-6 py-5 flex items-center justify-between hover:bg-surface-container-high transition-colors cursor-pointer group active-scale">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">vibration</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Vibration</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Tactile feedback for all nudges</p>
+</div>
+</div>
+<div class="relative inline-block w-10 h-6 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="switch-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer outline-none transition-all duration-200 top-0.5 left-0.5" id="toggle-vibrate" name="toggle" type="checkbox"/>
+<label class="switch-label block overflow-hidden h-6 rounded-full bg-surface-container-highest cursor-pointer transition-all duration-200" for="toggle-vibrate"></label>
+</div>
+</div>
+<!-- Global Voice Announcements -->
+<div class="px-6 py-5 flex items-center justify-between hover:bg-surface-container-high transition-colors cursor-pointer active-scale">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">record_voice_over</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Voice Announcements</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Only High Priority</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+<!-- Default Sound -->
+<div class="px-6 py-5 flex items-center justify-between hover:bg-surface-container-high transition-colors cursor-pointer active-scale">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">music_note</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Default Sound</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">System Default</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Preferences Card -->
+<section class="card-raised rounded-24 overflow-hidden">
+<div class="p-6 pb-2 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">settings_suggest</span>
+<h2 class="font-headline-md text-headline-md">Preferences</h2>
+</div>
+<div class="divide-y divide-outline-variant/20">
+<!-- Time Format -->
+<div class="px-6 py-5 flex items-center justify-between hover:bg-surface-container-high transition-colors cursor-pointer active-scale">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Time Format</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">System Default (24h)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+<!-- Default Snooze Duration -->
+<div class="px-6 py-5 flex items-center justify-between hover:bg-surface-container-high transition-colors cursor-pointer active-scale">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">snooze</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Default Snooze Duration</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">10 minutes</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+<!-- Default Priority -->
+<div class="px-6 py-5 flex items-center justify-between hover:bg-surface-container-high transition-colors cursor-pointer active-scale">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">priority_high</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Default Priority</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Medium</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Developer Card (Subtle Amber Accent) -->
+<section class="bg-amber-950/20 border border-amber-900/30 rounded-24 p-6 hover:bg-amber-950/30 transition-all cursor-pointer group active-scale">
+<div class="flex justify-between items-start">
+<div class="space-y-2">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-amber-500">bug_report</span>
+<h2 class="font-headline-md text-headline-md text-amber-100">Developer Tools</h2>
+</div>
+<p class="font-body-md text-body-md text-amber-200/70">Access advanced notification debugging and system diagnostics.</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-amber-500 group-hover:rotate-12 transition-transform">terminal</span>
+</div>
+</div>
+<div class="mt-6 p-4 rounded-xl bg-black/40 border border-amber-900/20 flex items-center justify-between">
+<span class="font-label-md text-label-md text-amber-500">Notification Debugger</span>
+<span class="material-symbols-outlined text-amber-500 text-sm">open_in_new</span>
+</div>
+</section>
+<!-- Footer Info -->
+<footer class="text-center py-10 space-y-2 opacity-40">
+<p class="font-label-md text-label-md">v1.0.0 • Offline First</p>
+<p class="font-label-sm text-label-sm uppercase tracking-widest">Made with Flutter</p>
+</footer>
+</main>
+<!-- Bottom Navigation Shell (Filter Logic applied: suppressed for task-focused sub-page, but rendering to match "primary ecosystem" if this is a top-level tab) -->
+<!-- Applying "Automatic Suppression" Rule: Hidden here because Settings is a sub-page of "Profile" or a dedicated task flow. -->
+<!-- Active State Logic Implementation for Shell (Hidden on this specific task page per instructions) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container-low/80 dark:bg-surface-container-low/80 backdrop-blur-xl border-t border-outline-variant md:hidden">
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:opacity-70">
+<span class="material-symbols-outlined">timer</span>
+<span class="font-label-sm text-label-sm mt-1">Focus</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:opacity-70">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-sm text-label-sm mt-1">Timeline</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:opacity-70">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-sm text-label-sm mt-1">Archive</span>
+</div>
+<!-- Active Tab: Profile (Settings maps here) -->
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:opacity-70">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</div>
+</nav>
+<script>
+        // Simple micro-interaction for switch toggles
+        document.querySelectorAll('.switch-checkbox').forEach(sw => {
+            sw.addEventListener('change', (e) => {
+                console.log(`${e.target.id} is now ${e.target.checked}`);
+            });
+        });
+
+        // Add hover sound simulation (visual feedback)
+        document.querySelectorAll('.active-scale').forEach(item => {
+            item.addEventListener('touchstart', () => item.classList.add('scale-95'));
+            item.addEventListener('touchend', () => item.classList.remove('scale-95'));
+        });
+    </script>
+</body></html>

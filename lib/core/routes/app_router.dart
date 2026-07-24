@@ -7,26 +7,20 @@ import '../../features/settings/settings_screen.dart';
 import '../../features/settings/notification_debug_screen.dart';
 import '../../features/splash/splash_screen.dart';
 import '../../features/reminder/voice_alarm_screen.dart';
-import '../../features/splash/splash_screen.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
   routes: [
-    GoRoute(
-      path: '/',
-      builder: (context, state) => const SplashScreen(),
-    ),
+    GoRoute(path: '/', builder: (context, state) => const SplashScreen()),
     GoRoute(
       path: '/onboarding',
       builder: (context, state) => const OnboardingScreen(),
     ),
-    GoRoute(
-      path: '/home',
-      builder: (context, state) => const HomeScreen(),
-    ),
+    GoRoute(path: '/home', builder: (context, state) => const HomeScreen()),
     GoRoute(
       path: '/add_reminder',
-      builder: (context, state) => const AddReminderScreen(mode: ReminderFormMode.create),
+      builder: (context, state) =>
+          const AddReminderScreen(mode: ReminderFormMode.create),
     ),
     GoRoute(
       path: '/edit_reminder',

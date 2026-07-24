@@ -17,10 +17,7 @@ import '../../shared/widgets/quick_date_chips.dart';
 import '../../shared/widgets/notification_preview_card.dart';
 import 'providers/reminder_provider.dart';
 
-enum ReminderFormMode {
-  create,
-  edit,
-}
+enum ReminderFormMode { create, edit }
 
 class AddReminderScreen extends ConsumerStatefulWidget {
   final ReminderFormMode mode;
@@ -49,7 +46,7 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
   ReminderRepeat _repeat = ReminderRepeat.none;
   int? _color;
   String? _icon;
-  
+
   bool _notificationEnabled = true;
   bool _vibrate = true;
   bool _isPinned = false;
@@ -58,12 +55,11 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
   int _voiceMaxDuration = 60;
   final FlutterTts _flutterTts = FlutterTts();
 
-
-
   @override
   void initState() {
     super.initState();
-    if (widget.mode == ReminderFormMode.edit && widget.existingReminder != null) {
+    if (widget.mode == ReminderFormMode.edit &&
+        widget.existingReminder != null) {
       final r = widget.existingReminder!;
       _titleController.text = r.title;
       _descriptionController.text = r.description ?? '';
@@ -93,28 +89,34 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
 
   bool _isDirty() {
     if (widget.mode == ReminderFormMode.create) {
-      return _titleController.text.trim().isNotEmpty || 
-             _descriptionController.text.trim().isNotEmpty || 
-             _notesController.text.trim().isNotEmpty;
+      return _titleController.text.trim().isNotEmpty ||
+          _descriptionController.text.trim().isNotEmpty ||
+          _notesController.text.trim().isNotEmpty;
     }
     final r = widget.existingReminder!;
     return _titleController.text.trim() != r.title ||
-           (_descriptionController.text.trim().isEmpty ? null : _descriptionController.text.trim()) != r.description ||
-           (_notesController.text.trim().isEmpty ? null : _notesController.text.trim()) != r.notes ||
-           _selectedDate != r.date ||
-           _selectedHour != r.hour ||
-           _selectedMinute != r.minute ||
-           _category != r.category ||
-           _priority != r.priority ||
-           _repeat != r.repeat ||
-           _color != r.color ||
-           _icon != r.icon ||
-           _notificationEnabled != r.notificationEnabled ||
-           _vibrate != r.vibrate ||
-           _isPinned != r.isPinned ||
-           _voiceAnnouncement != r.voiceAnnouncement ||
-           _voiceRepeatInterval != r.voiceRepeatInterval ||
-           _voiceMaxDuration != r.voiceMaxDuration;
+        (_descriptionController.text.trim().isEmpty
+                ? null
+                : _descriptionController.text.trim()) !=
+            r.description ||
+        (_notesController.text.trim().isEmpty
+                ? null
+                : _notesController.text.trim()) !=
+            r.notes ||
+        _selectedDate != r.date ||
+        _selectedHour != r.hour ||
+        _selectedMinute != r.minute ||
+        _category != r.category ||
+        _priority != r.priority ||
+        _repeat != r.repeat ||
+        _color != r.color ||
+        _icon != r.icon ||
+        _notificationEnabled != r.notificationEnabled ||
+        _vibrate != r.vibrate ||
+        _isPinned != r.isPinned ||
+        _voiceAnnouncement != r.voiceAnnouncement ||
+        _voiceRepeatInterval != r.voiceRepeatInterval ||
+        _voiceMaxDuration != r.voiceMaxDuration;
   }
 
   @override
@@ -153,17 +155,25 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
   }
 
   void _saveReminder() async {
-    if (!_isValid() || (widget.mode == ReminderFormMode.edit && !_isDirty())) return;
+    if (!_isValid() || (widget.mode == ReminderFormMode.edit && !_isDirty())) {
+      return;
+    }
 
     final isEdit = widget.mode == ReminderFormMode.edit;
     final id = isEdit ? widget.existingReminder!.id : const Uuid().v4();
-    final createdAt = isEdit ? widget.existingReminder!.createdAt : DateTime.now();
-    final status = isEdit ? widget.existingReminder!.status : ReminderStatus.pending;
+    final createdAt = isEdit
+        ? widget.existingReminder!.createdAt
+        : DateTime.now();
+    final status = isEdit
+        ? widget.existingReminder!.status
+        : ReminderStatus.pending;
 
     final newReminder = Reminder(
       id: id,
       title: _titleController.text.trim(),
-      description: _descriptionController.text.trim().isEmpty ? null : _descriptionController.text.trim(),
+      description: _descriptionController.text.trim().isEmpty
+          ? null
+          : _descriptionController.text.trim(),
       date: _selectedDate,
       hour: _selectedHour,
       minute: _selectedMinute,
@@ -175,7 +185,9 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
       updatedAt: DateTime.now(),
       color: _color,
       icon: _icon,
-      notes: _notesController.text.trim().isEmpty ? null : _notesController.text.trim(),
+      notes: _notesController.text.trim().isEmpty
+          ? null
+          : _notesController.text.trim(),
       notificationEnabled: _notificationEnabled,
       vibrate: _vibrate,
       isPinned: _isPinned,
@@ -192,22 +204,28 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
     }
 
     if (!mounted) return;
-    
+
     // Pop back
     context.pop();
 
     // Show SnackBar
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(isEdit ? 'Nudge updated ✓' : '✅ ${newReminder.title} added.'),
+        content: Text(
+          isEdit ? 'Nudge updated ✓' : '✅ ${newReminder.title} added.',
+        ),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        action: isEdit ? null : SnackBarAction(
-          label: 'Undo',
-          onPressed: () {
-            ref.read(reminderListProvider.notifier).deleteReminder(newReminder.id);
-          },
-        ),
+        action: isEdit
+            ? null
+            : SnackBarAction(
+                label: 'Undo',
+                onPressed: () {
+                  ref
+                      .read(reminderListProvider.notifier)
+                      .deleteReminder(newReminder.id);
+                },
+              ),
       ),
     );
   }
@@ -218,7 +236,11 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
     final result = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(widget.mode == ReminderFormMode.edit ? 'Discard changes?' : 'Discard this nudge?'),
+        title: Text(
+          widget.mode == ReminderFormMode.edit
+              ? 'Discard changes?'
+              : 'Discard this nudge?',
+        ),
         content: const Text("Your changes haven't been saved."),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         actions: [
@@ -237,13 +259,13 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
         ],
       ),
     );
-    
+
     return result ?? false;
   }
 
   void _deleteReminder() async {
     if (widget.existingReminder == null) return;
-    
+
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -271,7 +293,7 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
 
     final r = widget.existingReminder!;
     await ref.read(reminderListProvider.notifier).deleteReminder(r.id);
-    
+
     if (!mounted) return;
     context.pop();
     ScaffoldMessenger.of(context).showSnackBar(
@@ -305,8 +327,8 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
   Future<void> _pickTime() async {
     final time = await showTimePicker(
       context: context,
-      initialTime: _selectedHour != null 
-          ? TimeOfDay(hour: _selectedHour!, minute: _selectedMinute!) 
+      initialTime: _selectedHour != null
+          ? TimeOfDay(hour: _selectedHour!, minute: _selectedMinute!)
           : TimeOfDay.now(),
     );
     if (time != null) {
@@ -329,7 +351,9 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(widget.mode == ReminderFormMode.edit ? 'Edit Nudge' : 'Add Nudge'),
+          title: Text(
+            widget.mode == ReminderFormMode.edit ? 'Edit Nudge' : 'Add Nudge',
+          ),
           centerTitle: true,
           actions: [
             if (widget.mode == ReminderFormMode.edit)
@@ -344,7 +368,10 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
           children: [
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24.0,
+                  vertical: 24.0,
+                ),
                 physics: const BouncingScrollPhysics(),
                 children: [
                   LivePreviewCard(
@@ -353,6 +380,7 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
                     hour: _selectedHour,
                     minute: _selectedMinute,
                     category: _category,
+                    priority: _priority,
                     repeat: _repeat,
                     color: _color,
                     icon: _icon,
@@ -368,396 +396,651 @@ class _AddReminderScreenState extends ConsumerState<AddReminderScreen> {
                     ),
                   ],
                   const SizedBox(height: 32),
-                  
-                  // What Section
-                  Text(
-                    'What',
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.primary,
-                          fontWeight: FontWeight.bold,
-                        ),
-                  ),
-                  const SizedBox(height: 12),
-                  TextField(
-                    controller: _titleController,
-                    autofocus: true,
-                    maxLength: 100,
-                    textInputAction: TextInputAction.next,
-                    decoration: InputDecoration(
-                      hintText: 'What do you need to remember?',
-                      filled: true,
-                      fillColor: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
-                        borderSide: BorderSide.none,
+                  Container(
+                    padding: const EdgeInsets.all(24),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.surfaceContainer,
+                      borderRadius: BorderRadius.circular(24),
+                      border: Border.all(
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.outlineVariant.withValues(alpha: 0.3),
                       ),
-                      counterText: '${_titleController.text.length} / 100',
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  TextField(
-                    controller: _descriptionController,
-                    maxLength: 500,
-                    maxLines: 3,
-                    minLines: 1,
-                    textInputAction: TextInputAction.next,
-                    decoration: InputDecoration(
-                      hintText: 'Add more details...',
-                      filled: true,
-                      fillColor: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
-                        borderSide: BorderSide.none,
-                      ),
-                      counterText: '',
-                    ),
-                  ),
-                  
-                  const SizedBox(height: 32),
-                  
-                  // When Section
-                  Text(
-                    'When',
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.primary,
-                          fontWeight: FontWeight.bold,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        TextField(
+                          controller: _titleController,
+                          autofocus: true,
+                          maxLength: 100,
+                          textInputAction: TextInputAction.next,
+                          style: Theme.of(context).textTheme.bodyLarge,
+                          decoration: InputDecoration(
+                            labelText: 'Reminder Title',
+                            filled: true,
+                            fillColor: Theme.of(
+                              context,
+                            ).colorScheme.surfaceContainerLow,
+                            border: UnderlineInputBorder(
+                              borderRadius: const BorderRadius.only(
+                                topLeft: Radius.circular(8),
+                                topRight: Radius.circular(8),
+                              ),
+                              borderSide: BorderSide(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.outlineVariant,
+                                width: 2,
+                              ),
+                            ),
+                            focusedBorder: UnderlineInputBorder(
+                              borderRadius: const BorderRadius.only(
+                                topLeft: Radius.circular(8),
+                                topRight: Radius.circular(8),
+                              ),
+                              borderSide: BorderSide(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.primaryContainer,
+                                width: 2,
+                              ),
+                            ),
+                            counterText: '',
+                          ),
                         ),
-                  ),
-                  const SizedBox(height: 12),
-                  QuickDateChips(
-                    selectedDate: _selectedDate,
-                    onDateSelected: (date) {
-                      _selectedDate = date;
-                      _markChanged();
-                    },
-                    onPickDateTap: _pickDate,
-                  ),
-                  const SizedBox(height: 20),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: () {
-                            _selectedHour = null;
-                            _selectedMinute = null;
+                        const SizedBox(height: 16),
+                        TextField(
+                          controller: _descriptionController,
+                          maxLength: 500,
+                          maxLines: 3,
+                          minLines: 1,
+                          textInputAction: TextInputAction.next,
+                          style: Theme.of(context).textTheme.bodyMedium,
+                          decoration: InputDecoration(
+                            labelText: 'Description',
+                            filled: true,
+                            fillColor: Theme.of(
+                              context,
+                            ).colorScheme.surfaceContainerLow,
+                            border: UnderlineInputBorder(
+                              borderRadius: const BorderRadius.only(
+                                topLeft: Radius.circular(8),
+                                topRight: Radius.circular(8),
+                              ),
+                              borderSide: BorderSide(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.outlineVariant,
+                                width: 2,
+                              ),
+                            ),
+                            focusedBorder: UnderlineInputBorder(
+                              borderRadius: const BorderRadius.only(
+                                topLeft: Radius.circular(8),
+                                topRight: Radius.circular(8),
+                              ),
+                              borderSide: BorderSide(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.primaryContainer,
+                                width: 2,
+                              ),
+                            ),
+                            counterText: '',
+                          ),
+                        ),
+                        const SizedBox(height: 32),
+
+                        Text(
+                          'SCHEDULE',
+                          style: Theme.of(context).textTheme.labelMedium
+                              ?.copyWith(
+                                color: Theme.of(context).colorScheme.primary,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 1.5,
+                              ),
+                        ),
+                        const SizedBox(height: 12),
+                        QuickDateChips(
+                          selectedDate: _selectedDate,
+                          onDateSelected: (date) {
+                            _selectedDate = date;
                             _markChanged();
                           },
-                          icon: Icon(
-                            Icons.timer_off_outlined,
-                            color: _selectedHour == null 
-                                ? Theme.of(context).colorScheme.primary 
-                                : Theme.of(context).colorScheme.onSurfaceVariant,
-                          ),
-                          label: Text('No Time'),
-                          style: OutlinedButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            side: BorderSide(
-                              color: _selectedHour == null 
-                                  ? Theme.of(context).colorScheme.primary 
-                                  : Theme.of(context).colorScheme.outlineVariant,
+                          onPickDateTap: _pickDate,
+                        ),
+                        const SizedBox(height: 20),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: OutlinedButton.icon(
+                                onPressed: () {
+                                  _selectedHour = null;
+                                  _selectedMinute = null;
+                                  _markChanged();
+                                },
+                                icon: Icon(
+                                  Icons.timer_off_outlined,
+                                  color: _selectedHour == null
+                                      ? Theme.of(context).colorScheme.primary
+                                      : Theme.of(
+                                          context,
+                                        ).colorScheme.onSurfaceVariant,
+                                ),
+                                label: Text('No Time'),
+                                style: OutlinedButton.styleFrom(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 16,
+                                  ),
+                                  side: BorderSide(
+                                    color: _selectedHour == null
+                                        ? Theme.of(context).colorScheme.primary
+                                        : Theme.of(
+                                            context,
+                                          ).colorScheme.outlineVariant,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                ),
+                              ),
                             ),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: _pickTime,
-                          icon: Icon(
-                            Icons.access_time,
-                            color: _selectedHour != null 
-                                ? Theme.of(context).colorScheme.primary 
-                                : Theme.of(context).colorScheme.onSurfaceVariant,
-                          ),
-                          label: Text(
-                            _selectedHour != null 
-                                ? TimeOfDay(hour: _selectedHour!, minute: _selectedMinute!).format(context)
-                                : 'Select Time',
-                          ),
-                          style: OutlinedButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            side: BorderSide(
-                              color: _selectedHour != null 
-                                  ? Theme.of(context).colorScheme.primary 
-                                  : Theme.of(context).colorScheme.outlineVariant,
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: OutlinedButton.icon(
+                                onPressed: _pickTime,
+                                icon: Icon(
+                                  Icons.access_time,
+                                  color: _selectedHour != null
+                                      ? Theme.of(context).colorScheme.primary
+                                      : Theme.of(
+                                          context,
+                                        ).colorScheme.onSurfaceVariant,
+                                ),
+                                label: Text(
+                                  _selectedHour != null
+                                      ? TimeOfDay(
+                                          hour: _selectedHour!,
+                                          minute: _selectedMinute!,
+                                        ).format(context)
+                                      : 'Select Time',
+                                ),
+                                style: OutlinedButton.styleFrom(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 16,
+                                  ),
+                                  side: BorderSide(
+                                    color: _selectedHour != null
+                                        ? Theme.of(context).colorScheme.primary
+                                        : Theme.of(
+                                            context,
+                                          ).colorScheme.outlineVariant,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                ),
+                              ),
                             ),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                          ],
+                        ),
+                        const SizedBox(height: 20),
+                        DropdownButtonFormField<ReminderRepeat>(
+                          initialValue: _repeat,
+                          decoration: InputDecoration(
+                            labelText: 'Repeat',
+                            filled: true,
+                            fillColor: Theme.of(context)
+                                .colorScheme
+                                .surfaceContainerHighest
+                                .withValues(alpha: 0.3),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(16),
+                              borderSide: BorderSide.none,
+                            ),
                           ),
+                          items: ReminderRepeat.values.map((repeat) {
+                            return DropdownMenuItem(
+                              value: repeat,
+                              child: Text(
+                                repeat.name.substring(0, 1).toUpperCase() +
+                                    repeat.name.substring(1),
+                              ),
+                            );
+                          }).toList(),
+                          onChanged: (value) {
+                            if (value != null) {
+                              _repeat = value;
+                              _markChanged();
+                            }
+                          },
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
-                  DropdownButtonFormField<ReminderRepeat>(
-                    initialValue: _repeat,
-                    decoration: InputDecoration(
-                      labelText: 'Repeat',
-                      filled: true,
-                      fillColor: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
-                        borderSide: BorderSide.none,
-                      ),
-                    ),
-                    items: ReminderRepeat.values.map((repeat) {
-                      return DropdownMenuItem(
-                        value: repeat,
-                        child: Text(repeat.name.substring(0, 1).toUpperCase() + repeat.name.substring(1)),
-                      );
-                    }).toList(),
-                    onChanged: (value) {
-                      if (value != null) {
-                        _repeat = value;
-                        _markChanged();
-                      }
-                    },
-                  ),
-                  
-                  const SizedBox(height: 32),
-                  
-                  // Classification Section
-                  Text(
-                    'Classification',
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.primary,
-                          fontWeight: FontWeight.bold,
-                        ),
-                  ),
-                  const SizedBox(height: 12),
-                  CategorySelector(
-                    selectedCategory: _category,
-                    onCategoryChanged: (cat) {
-                      _category = cat;
-                      _markChanged();
-                    },
-                  ),
-                  const SizedBox(height: 20),
-                  Text(
-                    'Priority',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
-                  ),
-                  const SizedBox(height: 8),
-                  PrioritySelector(
-                    selectedPriority: _priority,
-                    onPriorityChanged: (pri) {
-                      _priority = pri;
-                      _markChanged();
-                    },
-                  ),
-                  
-                  const SizedBox(height: 32),
 
-                  // Appearance Section
-                  Text(
-                    'Appearance',
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.primary,
-                          fontWeight: FontWeight.bold,
-                        ),
-                  ),
-                  const SizedBox(height: 12),
-                  ColorPickerRow(
-                    selectedColor: _color,
-                    onColorChanged: (color) {
-                      _color = color;
-                      _markChanged();
-                    },
-                  ),
-                  const SizedBox(height: 20),
-                  ListTile(
-                    onTap: () {
-                      IconPickerSheet.show(
-                        context,
-                        selectedIcon: _icon,
-                        onIconSelected: (icon) {
-                          _icon = icon;
-                          _markChanged();
-                        },
-                      );
-                    },
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
-                    ),
-                    leading: const Icon(Icons.stars_rounded),
-                    title: const Text('Choose Icon'),
-                    trailing: const Icon(Icons.chevron_right),
-                  ),
+                        const SizedBox(height: 32),
 
-                  const SizedBox(height: 32),
-                  
-                  // Options Section
-                  Text(
-                    'Options',
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.primary,
-                          fontWeight: FontWeight.bold,
+                        Text(
+                          'CLASSIFICATION',
+                          style: Theme.of(context).textTheme.labelMedium
+                              ?.copyWith(
+                                color: Theme.of(context).colorScheme.primary,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 1.5,
+                              ),
                         ),
-                  ),
-                  const SizedBox(height: 12),
-                  SwitchListTile(
-                    title: const Text('Notification Enabled'),
-                    value: _notificationEnabled,
-                    onChanged: (val) {
-                      _notificationEnabled = val;
-                      _markChanged();
-                    },
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                  ),
-                  SwitchListTile(
-                    title: const Text('Vibration'),
-                    value: _vibrate,
-                    onChanged: (val) {
-                      _vibrate = val;
-                      _markChanged();
-                    },
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                  ),
-                  SwitchListTile(
-                    title: const Text('Pin Reminder'),
-                    value: _isPinned,
-                    onChanged: (val) {
-                      _isPinned = val;
-                      _markChanged();
-                    },
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                  ),
-                  SwitchListTile(
-                    title: const Text('🔊 Voice Reminder'),
-                    subtitle: const Text('Read reminder aloud when it triggers'),
-                    value: _voiceAnnouncement,
-                    onChanged: (val) {
-                      _voiceAnnouncement = val;
-                      _markChanged();
-                    },
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                  ),
-                  if (_voiceAnnouncement) ...[
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: Column(
-                        children: [
-                          const SizedBox(height: 12),
-                          DropdownButtonFormField<int>(
-                            value: _voiceRepeatInterval,
-                            decoration: InputDecoration(
-                              labelText: 'Repeat every',
-                              filled: true,
-                              fillColor: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
-                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+                        const SizedBox(height: 12),
+                        CategorySelector(
+                          selectedCategory: _category,
+                          onCategoryChanged: (cat) {
+                            _category = cat;
+                            _markChanged();
+                          },
+                        ),
+                        const SizedBox(height: 20),
+                        Text(
+                          'Priority',
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurfaceVariant,
+                              ),
+                        ),
+                        const SizedBox(height: 8),
+                        PrioritySelector(
+                          selectedPriority: _priority,
+                          onPriorityChanged: (pri) {
+                            _priority = pri;
+                            _markChanged();
+                          },
+                        ),
+
+                        const SizedBox(height: 32),
+
+                        Text(
+                          'APPEARANCE',
+                          style: Theme.of(context).textTheme.labelMedium
+                              ?.copyWith(
+                                color: Theme.of(context).colorScheme.primary,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 1.5,
+                              ),
+                        ),
+                        const SizedBox(height: 12),
+                        Container(
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.surfaceContainerLow,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .outlineVariant
+                                  .withValues(alpha: 0.3),
                             ),
-                            items: const [
-                              DropdownMenuItem(value: 5, child: Text('5 seconds')),
-                              DropdownMenuItem(value: 10, child: Text('10 seconds')),
-                              DropdownMenuItem(value: 15, child: Text('15 seconds')),
-                              DropdownMenuItem(value: 30, child: Text('30 seconds')),
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Accent Color',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelSmall
+                                          ?.copyWith(
+                                            color: Theme.of(
+                                              context,
+                                            ).colorScheme.onSurfaceVariant,
+                                          ),
+                                    ),
+                                    const SizedBox(height: 8),
+                                    ColorPickerRow(
+                                      selectedColor: _color,
+                                      onColorChanged: (color) {
+                                        _color = color;
+                                        _markChanged();
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Container(
+                                width: 1,
+                                height: 40,
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .outlineVariant
+                                    .withValues(alpha: 0.3),
+                                margin: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                ),
+                              ),
+                              GestureDetector(
+                                onTap: () {
+                                  IconPickerSheet.show(
+                                    context,
+                                    selectedIcon: _icon,
+                                    onIconSelected: (icon) {
+                                      _icon = icon;
+                                      _markChanged();
+                                    },
+                                  );
+                                },
+                                child: Column(
+                                  children: [
+                                    Container(
+                                      width: 48,
+                                      height: 48,
+                                      decoration: BoxDecoration(
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.surfaceContainerHigh,
+                                        borderRadius: BorderRadius.circular(12),
+                                        border: Border.all(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .outlineVariant
+                                              .withValues(alpha: 0.3),
+                                        ),
+                                      ),
+                                      child: Icon(
+                                        _icon != null
+                                            ? IconPickerSheet.iconGroups.values
+                                                      .expand((e) => e)
+                                                      .firstWhere(
+                                                        (e) =>
+                                                            e['name'] == _icon,
+                                                        orElse: () => {
+                                                          'icon':
+                                                              Icons.task_alt,
+                                                        },
+                                                      )['icon']
+                                                  as IconData
+                                            : Icons.task_alt,
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.primary,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      'Icon',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelSmall
+                                          ?.copyWith(
+                                            color: Theme.of(
+                                              context,
+                                            ).colorScheme.onSurfaceVariant,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                              ),
                             ],
-                            onChanged: (val) {
-                              if (val != null) {
-                                _voiceRepeatInterval = val;
-                                _markChanged();
-                              }
-                            },
                           ),
-                          const SizedBox(height: 12),
-                          DropdownButtonFormField<int>(
-                            value: _voiceMaxDuration,
-                            decoration: InputDecoration(
-                              labelText: 'Maximum duration',
-                              filled: true,
-                              fillColor: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
-                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+                        ),
+                        const SizedBox(height: 32),
+
+                        Text(
+                          'NOTIFICATION SETTINGS',
+                          style: Theme.of(context).textTheme.labelMedium
+                              ?.copyWith(
+                                color: Theme.of(context).colorScheme.primary,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 1.5,
+                              ),
+                        ),
+                        const SizedBox(height: 12),
+                        SwitchListTile(
+                          title: const Text('Notification Enabled'),
+                          value: _notificationEnabled,
+                          onChanged: (val) {
+                            _notificationEnabled = val;
+                            _markChanged();
+                          },
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                        ),
+                        SwitchListTile(
+                          title: const Text('Vibration'),
+                          value: _vibrate,
+                          onChanged: (val) {
+                            _vibrate = val;
+                            _markChanged();
+                          },
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                        ),
+                        SwitchListTile(
+                          title: const Text('Pin Reminder'),
+                          value: _isPinned,
+                          onChanged: (val) {
+                            _isPinned = val;
+                            _markChanged();
+                          },
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                        ),
+                        SwitchListTile(
+                          title: const Text('🔊 Voice Reminder'),
+                          subtitle: const Text(
+                            'Read reminder aloud when it triggers',
+                          ),
+                          value: _voiceAnnouncement,
+                          onChanged: (val) {
+                            _voiceAnnouncement = val;
+                            _markChanged();
+                          },
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                        ),
+                        if (_voiceAnnouncement) ...[
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16.0,
                             ),
-                            items: const [
-                              DropdownMenuItem(value: 30, child: Text('30 seconds')),
-                              DropdownMenuItem(value: 60, child: Text('1 minute')),
-                              DropdownMenuItem(value: 120, child: Text('2 minutes')),
-                              DropdownMenuItem(value: 0, child: Text('Until stopped')),
-                            ],
-                            onChanged: (val) {
-                              if (val != null) {
-                                _voiceMaxDuration = val;
-                                _markChanged();
-                              }
-                            },
-                          ),
-                          const SizedBox(height: 12),
-                          OutlinedButton.icon(
-                            onPressed: _previewVoice,
-                            icon: const Icon(Icons.volume_up_rounded),
-                            label: const Text('Preview Voice'),
-                            style: OutlinedButton.styleFrom(
-                              minimumSize: const Size(double.infinity, 50),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                            child: Column(
+                              children: [
+                                const SizedBox(height: 12),
+                                DropdownButtonFormField<int>(
+                                  initialValue: _voiceRepeatInterval,
+                                  decoration: InputDecoration(
+                                    labelText: 'Repeat every',
+                                    filled: true,
+                                    fillColor: Theme.of(context)
+                                        .colorScheme
+                                        .surfaceContainerHighest
+                                        .withValues(alpha: 0.3),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(16),
+                                      borderSide: BorderSide.none,
+                                    ),
+                                  ),
+                                  items: const [
+                                    DropdownMenuItem(
+                                      value: 5,
+                                      child: Text('5 seconds'),
+                                    ),
+                                    DropdownMenuItem(
+                                      value: 10,
+                                      child: Text('10 seconds'),
+                                    ),
+                                    DropdownMenuItem(
+                                      value: 15,
+                                      child: Text('15 seconds'),
+                                    ),
+                                    DropdownMenuItem(
+                                      value: 30,
+                                      child: Text('30 seconds'),
+                                    ),
+                                  ],
+                                  onChanged: (val) {
+                                    if (val != null) {
+                                      _voiceRepeatInterval = val;
+                                      _markChanged();
+                                    }
+                                  },
+                                ),
+                                const SizedBox(height: 12),
+                                DropdownButtonFormField<int>(
+                                  initialValue: _voiceMaxDuration,
+                                  decoration: InputDecoration(
+                                    labelText: 'Maximum duration',
+                                    filled: true,
+                                    fillColor: Theme.of(context)
+                                        .colorScheme
+                                        .surfaceContainerHighest
+                                        .withValues(alpha: 0.3),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(16),
+                                      borderSide: BorderSide.none,
+                                    ),
+                                  ),
+                                  items: const [
+                                    DropdownMenuItem(
+                                      value: 30,
+                                      child: Text('30 seconds'),
+                                    ),
+                                    DropdownMenuItem(
+                                      value: 60,
+                                      child: Text('1 minute'),
+                                    ),
+                                    DropdownMenuItem(
+                                      value: 120,
+                                      child: Text('2 minutes'),
+                                    ),
+                                    DropdownMenuItem(
+                                      value: 0,
+                                      child: Text('Until stopped'),
+                                    ),
+                                  ],
+                                  onChanged: (val) {
+                                    if (val != null) {
+                                      _voiceMaxDuration = val;
+                                      _markChanged();
+                                    }
+                                  },
+                                ),
+                                const SizedBox(height: 12),
+                                OutlinedButton.icon(
+                                  onPressed: _previewVoice,
+                                  icon: const Icon(Icons.volume_up_rounded),
+                                  label: const Text('Preview Voice'),
+                                  style: OutlinedButton.styleFrom(
+                                    minimumSize: const Size(
+                                      double.infinity,
+                                      50,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(16),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 12),
+                              ],
                             ),
                           ),
-                          const SizedBox(height: 12),
                         ],
-                      ),
-                    ),
-                  ],
 
-                  const SizedBox(height: 32),
-                  
-                  // Notes Section
-                  Text(
-                    'Notes',
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.primary,
-                          fontWeight: FontWeight.bold,
+                        const SizedBox(height: 32),
+
+                        Text(
+                          'INTERNAL NOTES',
+                          style: Theme.of(context).textTheme.labelMedium
+                              ?.copyWith(
+                                color: Theme.of(context).colorScheme.primary,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 1.5,
+                              ),
                         ),
-                  ),
-                  const SizedBox(height: 12),
-                  TextField(
-                    controller: _notesController,
-                    maxLines: 5,
-                    minLines: 3,
-                    decoration: InputDecoration(
-                      hintText: 'Any extra notes?',
-                      filled: true,
-                      fillColor: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
-                        borderSide: BorderSide.none,
-                      ),
+                        const SizedBox(height: 12),
+                        TextField(
+                          controller: _notesController,
+                          maxLines: 5,
+                          minLines: 3,
+                          style: Theme.of(context).textTheme.bodyMedium,
+                          decoration: InputDecoration(
+                            labelText: 'Any extra notes?',
+                            filled: true,
+                            fillColor: Theme.of(
+                              context,
+                            ).colorScheme.surfaceContainerLow,
+                            border: UnderlineInputBorder(
+                              borderRadius: const BorderRadius.only(
+                                topLeft: Radius.circular(8),
+                                topRight: Radius.circular(8),
+                              ),
+                              borderSide: BorderSide(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.outlineVariant,
+                                width: 2,
+                              ),
+                            ),
+                            focusedBorder: UnderlineInputBorder(
+                              borderRadius: const BorderRadius.only(
+                                topLeft: Radius.circular(8),
+                                topRight: Radius.circular(8),
+                              ),
+                              borderSide: BorderSide(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.primaryContainer,
+                                width: 2,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 80),
+                      ],
                     ),
                   ),
-                  
-                  const SizedBox(height: 80), // Extra space for scrolling above button
                 ],
               ),
             ),
-            
-            // Sticky Bottom Button
+
             SafeArea(
-              child: Container(
-                padding: const EdgeInsets.all(24),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.surface,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Theme.of(context).colorScheme.shadow.withValues(alpha: 0.05),
-                      blurRadius: 10,
-                      offset: const Offset(0, -5),
-                    ),
-                  ],
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24.0,
+                  vertical: 16.0,
                 ),
                 child: SizedBox(
                   width: double.infinity,
-                  height: 56,
+                  height: 44,
                   child: FilledButton(
-                    onPressed: (!_isValid() || (widget.mode == ReminderFormMode.edit && !_isDirty())) ? null : _saveReminder,
+                    onPressed:
+                        (!_isValid() ||
+                            (widget.mode == ReminderFormMode.edit &&
+                                !_isDirty()))
+                        ? null
+                        : _saveReminder,
                     style: FilledButton.styleFrom(
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(100),
                       ),
+                      backgroundColor: Theme.of(
+                        context,
+                      ).colorScheme.primaryContainer,
+                      foregroundColor: Theme.of(
+                        context,
+                      ).colorScheme.onPrimaryContainer,
                     ),
                     child: Text(
-                      widget.mode == ReminderFormMode.edit ? 'Save Changes' : 'Create Nudge',
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                      widget.mode == ReminderFormMode.edit
+                          ? 'Save Changes'
+                          : 'Create',
+                      style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ),
                 ),

@@ -4,23 +4,35 @@ import '../../models/reminder_priority.dart';
 import '../../models/reminder_status.dart';
 
 class ReminderFilter {
+  /// Normalize a stored DateTime to local time to avoid UTC/local mismatches on web.
+  static DateTime _toLocalDate(DateTime dt) {
+    final local = dt.toLocal();
+    return DateTime(local.year, local.month, local.day);
+  }
+
   static List<Reminder> getToday(List<Reminder> reminders) {
     final now = DateTime.now();
+    final todayLocal = DateTime(now.year, now.month, now.day);
     return reminders.where((r) {
+      if (r.status == ReminderStatus.archived) return false;
       if (r.date == null) return false;
-      return r.date!.year == now.year &&
-          r.date!.month == now.month &&
-          r.date!.day == now.day;
+      final d = _toLocalDate(r.date!);
+      return d.year == todayLocal.year &&
+          d.month == todayLocal.month &&
+          d.day == todayLocal.day;
     }).toList();
   }
 
   static List<Reminder> getTomorrow(List<Reminder> reminders) {
-    final tomorrow = DateTime.now().add(const Duration(days: 1));
+    final now = DateTime.now();
+    final tomorrowLocal = DateTime(now.year, now.month, now.day + 1);
     return reminders.where((r) {
+      if (r.status == ReminderStatus.archived) return false;
       if (r.date == null) return false;
-      return r.date!.year == tomorrow.year &&
-          r.date!.month == tomorrow.month &&
-          r.date!.day == tomorrow.day;
+      final d = _toLocalDate(r.date!);
+      return d.year == tomorrowLocal.year &&
+          d.month == tomorrowLocal.month &&
+          d.day == tomorrowLocal.day;
     }).toList();
   }
 
@@ -28,11 +40,12 @@ class ReminderFilter {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final endOfWeek = today.add(Duration(days: 7 - today.weekday));
-    
+
     return reminders.where((r) {
+      if (r.status == ReminderStatus.archived) return false;
       if (r.date == null) return false;
-      return r.date!.isAfter(today.subtract(const Duration(days: 1))) && 
-             r.date!.isBefore(endOfWeek.add(const Duration(days: 1)));
+      final d = _toLocalDate(r.date!);
+      return !d.isBefore(today) && !d.isAfter(endOfWeek);
     }).toList();
   }
 
@@ -42,6 +55,10 @@ class ReminderFilter {
 
   static List<Reminder> getPending(List<Reminder> reminders) {
     return reminders.where((r) => r.status == ReminderStatus.pending).toList();
+  }
+
+  static List<Reminder> getArchived(List<Reminder> reminders) {
+    return reminders.where((r) => r.status == ReminderStatus.archived).toList();
   }
 
   static List<Reminder> getByCategory(List<Reminder> reminders, ReminderCategory category) {
